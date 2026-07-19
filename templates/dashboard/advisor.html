@@ -1,0 +1,407 @@
+{% extends 'base.html' %}
+{% block title %}Advisor • EcoTrack{% endblock %}
+
+{% block content %}
+
+
+<style>
+  /* Local advisor layout guard (keeps page stable even if CSS loads slowly) */
+  /* Keep minimal and non-functional to avoid duplicate styles */
+  .advisor-page{ content-visibility:auto; }
+</style>
+
+
+
+<section class="advisor-page" aria-label="Eco Advisor">
+  <div class="advisor-shell">
+
+    <!-- HERO SECTION -->
+    <div class="container advisor-container">
+      <div class="row align-items-stretch g-4 advisor-hero-row">
+
+        <!-- Left: col-lg-7 -->
+        <div class="col-12 col-lg-7">
+          <div class="advisor-hero-left h-100 advisor-hero-left-inner">
+            <div class="advisor-pill">
+              <span class="advisor-pill-dot" aria-hidden="true"></span>
+              <span class="advisor-pill-text">AI Sustainability Assistant</span>
+            </div>
+
+            <h1 class="advisor-h1">
+              <span class="advisor-h1-accent">Eco Advisor</span>
+            </h1>
+
+            <p class="advisor-lead mb-0">Personalized recommendations to reduce your carbon footprint.</p>
+
+            <div class="advisor-hero-actions d-flex flex-wrap gap-2 mt-4">
+              <a class="advisor-btn advisor-btn-primary" href="{% url 'add_activity' %}">
+                <i class="bi bi-stars me-1" aria-hidden="true"></i>
+                Calculate New Activity
+              </a>
+              <a class="advisor-btn advisor-btn-secondary" href="{% url 'dashboard_home' %}">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                Back to Dashboard
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: col-lg-5 -->
+        <div class="col-12 col-lg-5">
+          <div class="advisor-glass-card advisor-glass-card-large h-100 advisor-hero-scorecard">
+            <div class="advisor-glass-card-inner d-flex flex-column h-100">
+              <div class="d-flex align-items-start justify-content-between gap-3">
+                <div>
+                  <div class="advisor-kicker">Sustainability Score</div>
+                  <div class="advisor-score-value">
+                    {% if sustainability_score is not None %}{{ sustainability_score }}{% else %}—{% endif %}
+                  </div>
+                  <div class="advisor-muted">Higher means lower estimated footprint.</div>
+                </div>
+                <div class="advisor-card-ico" aria-hidden="true">
+                  <i class="bi bi-emoji-heart-eyes"></i>
+                </div>
+              </div>
+
+              <div class="advisor-ring-wrap mt-4">
+                <div class="advisor-ring">
+                  <div class="advisor-ring-svg-wrap" aria-hidden="true">
+                    <svg class="advisor-ring-svg" viewBox="0 0 120 120">
+                      <defs>
+                        <linearGradient id="advisorRingGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#10B981" offset="0"/>
+                          <stop offset="0.55" stop-color="#2563EB"/>
+                          <stop offset="1" stop-color="#3B82F6"/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(11,18,32,.10)" stroke-width="10"/>
+                      <circle cx="60" cy="60" r="48" fill="none" stroke="url(#advisorRingGrad)" stroke-width="10" stroke-linecap="round" class="advisor-score-ring-bar"/>
+                    </svg>
+                  </div>
+
+                  <div class="advisor-ring-text">
+                    <div class="advisor-ring-number">
+                      {% if sustainability_score is not None %}{{ sustainability_score }}{% else %}0{% endif %}
+                    </div>
+                    <div class="advisor-ring-sub">/ 100</div>
+                  </div>
+
+                  {# keep data-percent used by existing advisor script #}
+                  <div class="advisor-ring-data" data-percent="{% if sustainability_score is not None %}{{ sustainability_score }}{% else %}0{% endif %}"></div>
+                </div>
+              </div>
+
+              <!-- Extra advisor fields (kept as template variables if provided) -->
+              <div class="advisor-metrics-grid mt-4">
+                <div class="advisor-mini-metric">
+                  <div class="advisor-mini-ico" aria-hidden="true"><i class="bi bi-eco2"></i></div>
+                  <div>
+                    <div class="advisor-mini-title">Green Score</div>
+                    <div class="advisor-mini-value">{% if green_score is not None %}{{ green_score }}{% else %}—{% endif %}</div>
+                    <div class="advisor-mini-sub">Your green balance</div>
+                  </div>
+                </div>
+
+                <div class="advisor-mini-metric">
+                  <div class="advisor-mini-ico advisor-mini-ico-blue" aria-hidden="true"><i class="bi bi-calendar2-check"></i></div>
+                  <div>
+                    <div class="advisor-mini-title">Monthly Progress</div>
+                    <div class="advisor-mini-value">{% if monthly_progress is not None %}{{ monthly_progress }}{% else %}—{% endif %}</div>
+                    <div class="advisor-mini-sub">Momentum this cycle</div>
+                  </div>
+                </div>
+
+                <div class="advisor-mini-metric">
+                  <div class="advisor-mini-ico advisor-mini-ico-emerald" aria-hidden="true"><i class="bi bi-stars"></i></div>
+                  <div>
+                    <div class="advisor-mini-title">Eco Rating</div>
+                    <div class="advisor-mini-value">{% if eco_rating is not None %}{{ eco_rating }}{% else %}—{% endif %}</div>
+                    <div class="advisor-mini-sub">Overall eco status</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="advisor-hero-foot mt-auto pt-3">
+                <div class="advisor-muted">Update inputs anytime to refresh advice.</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BELOW HERO: Bootstrap rows with equal-height cards -->
+    <div class="container advisor-container advisor-below-hero">
+
+      <div class="row g-4 align-items-stretch">
+        <!-- Row 1 -->
+        <div class="col-12 col-lg-4">
+          <div class="advisor-glass-card advisor-glass-card-card h-100 advisor-eq-card">
+            <div class="advisor-card-head">
+              <div>
+                <div class="advisor-card-label">Premium Recommendations</div>
+                <div class="advisor-card-title">Recommended actions for you</div>
+              </div>
+              <div class="advisor-card-ico" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
+            </div>
+
+            <div class="advisor-scroll-list mt-3" id="recommendations">
+              {% if recommendations %}
+                {% for rec in recommendations|slice:':1' %}
+                  <div class="advisor-reco-mini">
+                    <div class="advisor-reco-mini-dot" aria-hidden="true"></div>
+                    <div class="advisor-reco-mini-body">
+                      <div class="advisor-reco-mini-title">{{ rec.category|default:"Recommendation" }}</div>
+                      <div class="advisor-reco-mini-sub">{{ rec.title|default:"Eco action" }}</div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="advisor-reco-mini">
+                  <div class="advisor-reco-mini-dot advisor-reco-mini-dot-blue" aria-hidden="true"></div>
+                  <div class="advisor-reco-mini-body">
+                    <div class="advisor-reco-mini-title">No recommendations</div>
+                    <div class="advisor-reco-mini-sub">Update calculator inputs to refresh advice.</div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="mt-auto pt-3">
+              <a class="advisor-link-btn advisor-link-btn-primary d-inline-flex" href="#recommendations">
+                <i class="bi bi-bullseye me-2" aria-hidden="true"></i>
+                View recommendations
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="advisor-glass-card advisor-glass-card-card h-100 advisor-eq-card">
+            <div class="advisor-card-head">
+              <div>
+                <div class="advisor-card-label">Eco Tips</div>
+                <div class="advisor-card-title">Small upgrades, big outcomes</div>
+              </div>
+              <div class="advisor-card-ico advisor-card-ico-emerald" aria-hidden="true"><i class="bi bi-flower1"></i></div>
+            </div>
+
+            <div class="advisor-tips-list mt-3">
+              <div class="advisor-tip-row">
+                <span class="advisor-tip-bullet advisor-tip-bullet-emerald" aria-hidden="true"></span>
+                <div>
+                  <div class="advisor-tip-title">Walk when it’s close</div>
+                  <div class="advisor-tip-sub">Short trips add up—choose your healthiest path.</div>
+                </div>
+              </div>
+              <div class="advisor-tip-row">
+                <span class="advisor-tip-bullet advisor-tip-bullet-blue" aria-hidden="true"></span>
+                <div>
+                  <div class="advisor-tip-title">Unplug idle devices</div>
+                  <div class="advisor-tip-sub">Energy leak is real—power down the extras.</div>
+                </div>
+              </div>
+              <div class="advisor-tip-row">
+                <span class="advisor-tip-bullet advisor-tip-bullet-amber" aria-hidden="true"></span>
+                <div>
+                  <div class="advisor-tip-title">Switch to reusable</div>
+                  <div class="advisor-tip-sub">Fewer disposables = lower footprint.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <a class="advisor-link-btn" href="/activities/add/">
+                <i class="bi bi-arrow-up-right-circle me-2" aria-hidden="true"></i>
+                Apply a tip
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="advisor-glass-card advisor-glass-card-card h-100 advisor-eq-card">
+            <div class="advisor-card-head">
+              <div>
+                <div class="advisor-card-label">Daily Challenge</div>
+                <div class="advisor-card-title">2-minute eco win</div>
+              </div>
+              <div class="advisor-card-ico advisor-card-ico-blue" aria-hidden="true"><i class="bi bi-activity"></i></div>
+            </div>
+
+            <div class="advisor-todo-list mt-3">
+              <div class="advisor-todo-row">
+                <span class="advisor-todo-check" aria-hidden="true"></span>
+                <div>
+                  <div class="advisor-todo-title">Walk instead of driving</div>
+                  <div class="advisor-todo-sub">Short trip = fast win.</div>
+                </div>
+              </div>
+              <div class="advisor-todo-row">
+                <span class="advisor-todo-check" aria-hidden="true"></span>
+                <div>
+                  <div class="advisor-todo-title">Switch off unused lights</div>
+                  <div class="advisor-todo-sub">Cut wasted energy instantly.</div>
+                </div>
+              </div>
+              <div class="advisor-todo-row">
+                <span class="advisor-todo-check" aria-hidden="true"></span>
+                <div>
+                  <div class="advisor-todo-title">Use reusable bottles</div>
+                  <div class="advisor-todo-sub">Less single-use waste.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <a class="advisor-link-btn advisor-link-btn-primary" href="{% url 'add_activity' %}">
+                <i class="bi bi-calculator-fill me-2" aria-hidden="true"></i>
+                Update activity
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="row g-4 align-items-stretch mt-4">
+        <div class="col-12 col-lg-6">
+          <div class="advisor-glass-card advisor-glass-card-card h-100 advisor-eq-card">
+            <div class="advisor-card-head">
+              <div>
+                <div class="advisor-card-label">Eco Facts</div>
+                <div class="advisor-card-title">Knowledge that sticks</div>
+              </div>
+              <div class="advisor-card-ico advisor-card-ico-blue" aria-hidden="true"><i class="bi bi-tree-fill"></i></div>
+            </div>
+
+            <div class="advisor-facts mt-3">
+              <div class="advisor-fact">
+                <div class="advisor-fact-ico" aria-hidden="true"><i class="bi bi-tree-fill"></i></div>
+                <div>
+                  <div class="advisor-fact-title">Trees absorb CO₂</div>
+                  <div class="advisor-fact-sub">Forests help lock in carbon over time.</div>
+                </div>
+              </div>
+              <div class="advisor-fact">
+                <div class="advisor-fact-ico advisor-fact-ico-blue" aria-hidden="true"><i class="bi bi-bicycle"></i></div>
+                <div>
+                  <div class="advisor-fact-title">Cycling reduces emissions</div>
+                  <div class="advisor-fact-sub">Bike trips can significantly lower transport CO₂.</div>
+                </div>
+              </div>
+              <div class="advisor-fact">
+                <div class="advisor-fact-ico advisor-fact-ico-emerald" aria-hidden="true"><i class="bi bi-lightning-fill"></i></div>
+                <div>
+                  <div class="advisor-fact-title">Renewables benefit the grid</div>
+                  <div class="advisor-fact-sub">Solar and wind lower lifecycle emissions.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <a class="advisor-link-btn" href="/advisor/">
+                <i class="bi bi-lightning-charge me-2" aria-hidden="true"></i>
+                Learn more
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="advisor-glass-card advisor-glass-card-card h-100 advisor-eq-card">
+            <div class="advisor-card-head">
+              <div>
+                <div class="advisor-card-label">Monthly Progress</div>
+                <div class="advisor-card-title">Your momentum, visualized</div>
+              </div>
+              <div class="advisor-card-ico advisor-card-ico-amber" aria-hidden="true"><i class="bi bi-stars"></i></div>
+            </div>
+
+            <div class="advisor-timeline mt-3">
+              <div class="advisor-timeline-item">
+                <div class="advisor-timeline-dot advisor-dot-emerald" aria-hidden="true"></div>
+                <div class="advisor-timeline-content">
+                  <div class="advisor-timeline-title">Start with one habit</div>
+                  <div class="advisor-timeline-sub">Choose a recommendation and make it easy.</div>
+                </div>
+              </div>
+              <div class="advisor-timeline-item">
+                <div class="advisor-timeline-dot advisor-dot-blue" aria-hidden="true"></div>
+                <div class="advisor-timeline-content">
+                  <div class="advisor-timeline-title">Update your activity</div>
+                  <div class="advisor-timeline-sub">Track changes to see how your footprint shifts.</div>
+                </div>
+              </div>
+              <div class="advisor-timeline-item">
+                <div class="advisor-timeline-dot advisor-dot-cyan" aria-hidden="true"></div>
+                <div class="advisor-timeline-content">
+                  <div class="advisor-timeline-title">Repeat weekly</div>
+                  <div class="advisor-timeline-sub">Small upgrades stack into meaningful progress.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <a class="advisor-link-btn" href="#">
+                <i class="bi bi-arrow-right-circle me-2" aria-hidden="true"></i>
+                Keep going
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<script>
+  (function(){
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Circular progress animation
+    const ring = document.querySelector('.advisor-ring');
+    if(ring){
+      const dataEl = ring.querySelector('.advisor-ring-data');
+      const pctRaw = parseFloat((dataEl && dataEl.getAttribute('data-percent')) || '0');
+      const pct = Math.max(0, Math.min(100, pctRaw));
+
+      const bar = ring.querySelector('.advisor-score-ring-bar');
+      if(bar){
+        const r = 48;
+        const c = 2 * Math.PI * r;
+        bar.style.strokeDasharray = c;
+        bar.style.strokeDashoffset = c;
+        requestAnimationFrame(()=>{
+          bar.style.transition = 'stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1)';
+          bar.style.strokeDashoffset = c * (1 - pct/100);
+        });
+      }
+    }
+
+    // Minimal reveal animation (frontend only)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduceMotion && 'IntersectionObserver' in window){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('advisor-is-visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, {threshold: 0.12});
+
+      document.querySelectorAll('.advisor-glass-card').forEach(el=>{
+        el.classList.add('advisor-anim');
+        obs.observe(el);
+      });
+    }
+  })();
+</script>
+
+{% endblock %}
+

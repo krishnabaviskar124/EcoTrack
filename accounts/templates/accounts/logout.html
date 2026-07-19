@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Logout • EcoTrack{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h3 mb-3">Logged out</h1>
+        <p class="text-muted mb-3">You have been signed out successfully.</p>
+        <a class="btn btn-success w-100" href="{% url 'dashboard_home' %}">Go to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

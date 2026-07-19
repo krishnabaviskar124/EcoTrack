@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Activity • EcoTrack{% endblock %}
+
+{% block content %}
+<section class="et-carbon-page" aria-label="Confirm delete">
+  <div class="et-carbon-bg" aria-hidden="true"></div>
+
+  <section class="et-carbon-grid" aria-label="Delete activity">
+    <div class="et-carbon-left" style="grid-column: 1 / -1;">
+      <div class="et-carbon-card">
+        <div class="et-carbon-card-inner">
+          <div class="et-carbon-head">
+            <div>
+              <h1 class="et-carbon-title">Confirm delete</h1>
+              <p class="et-carbon-sub">This will permanently remove the activity.</p>
+            </div>
+            <div class="et-carbon-badge" aria-hidden="true" style="background: rgba(255,255,255,.62); border-color: rgba(255,255,255,.75);">
+              <span class="et-carbon-badge-dot" style="background: linear-gradient(135deg, rgba(239,68,68,1), rgba(37,99,235,1)); box-shadow: 0 0 0 6px rgba(239,68,68,.10);"></span>
+              <span>Critical action</span>
+            </div>
+          </div>
+
+          <div class="et-carbon-field" style="margin-top: 10px;">
+            <label class="et-carbon-label">Activity details</label>
+            <div class="et-carbon-input-wrap" style="align-items: flex-start;">
+              <div style="width:100%">
+                <div><strong>Date:</strong> {{ activity.date }}</div>
+                <div><strong>Type:</strong> {{ activity.activity_type }}</div>
+                <div><strong>Units:</strong> {{ activity.distance_or_units }}</div>
+                <div><strong>CO₂:</strong> {{ activity.co2_kg|floatformat:2 }} kg</div>
+              </div>
+            </div>
+          </div>
+
+          <form method="post" class="mt-2">
+            {% csrf_token %}
+
+            <button type="submit" class="et-carbon-btn" style="background: linear-gradient(135deg, rgba(239,68,68,1), rgba(37,99,235,1)); box-shadow: 0 18px 46px rgba(239,68,68,.22);">
+              <span class="et-carbon-btn-text">Delete</span>
+              <span class="et-carbon-btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <a class="et-log-btn et-log-btn-secondary" href="{% url 'activity_log' %}" style="margin-top: 12px; display:flex; width:100%; justify-content:center;">
+              <i class="bi bi-x-circle me-2"></i>
+              Cancel
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
+
+

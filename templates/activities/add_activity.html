@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Activity • EcoTrack{% endblock %}
+
+{% block content %}
+<div class="et-carbon-page">
+  <div class="et-carbon-bg" aria-hidden="true"></div>
+
+  <section class="et-carbon-grid" aria-label="EcoTrack Carbon Footprint Calculator">
+    <!-- LEFT: Premium calculator form -->
+    <div class="et-carbon-left">
+      <div class="et-carbon-card">
+        <div class="et-carbon-card-inner">
+          <div class="et-carbon-head">
+            <div>
+              <h1 class="et-carbon-title">{% if editing %}Edit Activity{% else %}Carbon Calculator{% endif %}</h1>
+              <p class="et-carbon-sub">Estimate, review, then save your eco-impact activity.</p>
+            </div>
+
+            <div class="et-carbon-badge" aria-hidden="true">
+              <span class="et-carbon-badge-dot"></span>
+              <span>Emerald + Blue</span>
+            </div>
+          </div>
+
+          {% if form.errors %}
+            <div class="et-carbon-alert" role="alert">
+              <strong>Please fix the following:</strong>
+              <ul class="mb-0">
+                {% for field, errors in form.errors.items %}
+                  <li>{{ field }}: {{ errors|join:', ' }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <form method="post" id="etCarbonForm">
+            {% csrf_token %}
+
+            <!-- Activity Type -->
+            <div class="et-carbon-field">
+              <label class="et-carbon-label">Activity Type</label>
+              <div class="et-carbon-input-wrap">
+                <span class="et-carbon-ico" aria-hidden="true">
+                  <i class="bi bi-diagram-3"></i>
+                </span>
+                {{ form.activity_type }}
+              </div>
+            </div>
+
+            <!-- Distance / Units -->
+            <div class="et-carbon-field">
+              <label class="et-carbon-label">Distance / Units</label>
+              <div class="et-carbon-input-wrap">
+                <span class="et-carbon-ico" aria-hidden="true">
+                  <i class="bi bi-rulers"></i>
+                </span>
+                {{ form.distance_or_units }}
+              </div>
+              <div class="et-carbon-help">Positive number only (decimals allowed). Must be greater than 0.</div>
+            </div>
+
+            <!-- Date (backend field) -->
+            <div class="et-carbon-field">
+              <label class="et-carbon-label">Date</label>
+              <div class="et-carbon-input-wrap">
+                <span class="et-carbon-ico" aria-hidden="true">
+                  <i class="bi bi-calendar-date"></i>
+                </span>
+                {{ form.date }}
+              </div>
+            </div>
+
+            <!-- Month display (UI-only derived from Date) -->
+            <div class="et-carbon-field et-carbon-month-ui" aria-live="polite">
+              <label class="et-carbon-label">Month</label>
+              <div class="et-carbon-month-box">
+                <span class="et-carbon-month-ico" aria-hidden="true"><i class="bi bi-sun"></i></span>
+                <span id="etMonthText" class="et-carbon-month-text">—</span>
+              </div>
+            </div>
+
+            <button id="etCalcBtn" class="et-carbon-btn" type="submit">
+              <span class="et-carbon-btn-text">Calculate &amp; Save Activity</span>
+              <span class="et-carbon-btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="et-carbon-footnote">Tip: The live preview uses your selected inputs (frontend only).</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Live carbon summary + eco tips -->
+    <div class="et-carbon-right">
+      <div class="et-carbon-glass-stack">
+        <div class="et-carbon-summary et-glass">
+          <div class="et-carbon-panel-head">
+            <div class="et-carbon-panel-title">Live Carbon Summary</div>
+            <div class="et-carbon-panel-kicker">Preview</div>
+          </div>
+
+          <div class="et-carbon-summary-row">
+            <div class="et-carbon-summary-key">Activity Selected</div>
+            <div class="et-carbon-summary-val" id="etSummaryActivity">—</div>
+          </div>
+          <div class="et-carbon-summary-row">
+            <div class="et-carbon-summary-key">Distance</div>
+            <div class="et-carbon-summary-val" id="etSummaryDistance">—</div>
+          </div>
+          <div class="et-carbon-summary-row">
+            <div class="et-carbon-summary-key">Estimated CO₂</div>
+            <div class="et-carbon-summary-val" id="etSummaryCO2">—</div>
+          </div>
+          <div class="et-carbon-score">
+            <div class="et-carbon-summary-key">Green Score</div>
+            <div class="et-carbon-score-pill" id="etGreenScore">—</div>
+          </div>
+
+          <div class="et-carbon-premium-icons" aria-hidden="true">
+            <span class="et-carbon-prem-ico">🌿</span>
+            <span class="et-carbon-prem-ico">⚡</span>
+            <span class="et-carbon-prem-ico">🧭</span>
+          </div>
+        </div>
+
+        <div class="et-carbon-tips et-glass">
+          <div class="et-carbon-panel-head">
+            <div class="et-carbon-panel-title">Eco Tips</div>
+            <div class="et-carbon-panel-kicker">Boost impact</div>
+          </div>
+
+          <div class="et-carbon-tips-grid" id="etTipsGrid">
+            <div class="et-carbon-tip">
+              <div class="et-carbon-tip-dot et-carbon-dot-emerald"></div>
+              <div>
+                <div class="et-carbon-tip-title">Walk instead of driving</div>
+                <div class="et-carbon-tip-sub">Short trips are easiest to switch.</div>
+              </div>
+            </div>
+            <div class="et-carbon-tip">
+              <div class="et-carbon-tip-dot et-carbon-dot-blue"></div>
+              <div>
+                <div class="et-carbon-tip-title">Use public transport</div>
+                <div class="et-carbon-tip-sub">Lower per-person emissions.</div>
+              </div>
+            </div>
+            <div class="et-carbon-tip">
+              <div class="et-carbon-tip-dot et-carbon-dot-emerald"></div>
+              <div>
+                <div class="et-carbon-tip-title">Ride a bicycle</div>
+                <div class="et-carbon-tip-sub">Zero tailpipe emissions.</div>
+              </div>
+            </div>
+            <div class="et-carbon-tip">
+              <div class="et-carbon-tip-dot et-carbon-dot-blue"></div>
+              <div>
+                <div class="et-carbon-tip-title">Reduce emissions</div>
+                <div class="et-carbon-tip-sub">Small changes add up.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="et-carbon-illus et-glass" aria-hidden="true">
+          <div class="et-carbon-illus-inner">
+            <svg viewBox="0 0 520 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="etIllLeaf" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#10B981" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#3B82F6" stop-opacity="0.85"/>
+                </linearGradient>
+                <linearGradient id="etIllSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#60A5FA" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#10B981" stop-opacity="0.18"/>
+                </linearGradient>
+              </defs>
+              <path d="M72 310 C110 215, 185 155, 265 168 C340 180, 402 250, 410 318 C418 385, 360 410, 282 406 C208 402, 50 392, 72 310 Z" fill="url(#etIllSky)"/>
+              <path d="M270 85 C190 95, 135 165, 135 235 C135 285, 172 320, 225 320 C290 320, 355 280, 385 220 C414 165, 370 78, 270 85 Z" fill="url(#etIllLeaf)" opacity="0.95"/>
+              <path d="M164 246 C224 236, 284 206, 345 155" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+              <path d="M184 274 C250 262, 305 242, 360 198" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+              <path d="M250 325 C240 350, 230 370, 225 405 C235 415, 255 418, 275 412 C275 385, 270 360, 265 335 Z" fill="#0B1220" fill-opacity="0.35"/>
+              <g opacity="0.9">
+                <circle cx="110" cy="150" r="6" fill="#10B981"/>
+                <circle cx="410" cy="145" r="5" fill="#3B82F6"/>
+                <circle cx="395" cy="255" r="7" fill="#60A5FA"/>
+                <circle cx="135" cy="260" r="4" fill="#2563EB"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const btn = document.getElementById('etCalcBtn');
+  const spinner = btn ? btn.querySelector('.et-carbon-btn-spinner') : null;
+  const text = btn ? btn.querySelector('.et-carbon-btn-text') : null;
+  if(btn){
+   const form = document.querySelector("form");
+
+if (form && btn) {
+    form.addEventListener("submit", function () {
+
+        btn.disabled = true;
+
+        if (spinner) {
+            spinner.classList.add("is-on");
+        }
+
+        if (text) {
+            text.textContent = "Calculating...";
+        }
+
+        setTimeout(function () {
+            btn.disabled = false;
+
+            if (spinner) {
+                spinner.classList.remove("is-on");
+            }
+
+            if (text) {
+                text.textContent = "Calculate";
+            }
+        }, 3000);
+
+    });
+}
+  }
+
+  // UI month derived from Date (no POST changes)
+  const dateInput = document.querySelector('input[name="date"], input[type="date"].form-control, input[type="date"]');
+  const monthText = document.getElementById('etMonthText');
+
+  function updateMonth(){
+    if(!dateInput || !monthText) return;
+    const v = dateInput.value;
+    if(!v){ monthText.textContent = '—'; return; }
+    const dt = new Date(v + 'T00:00:00');
+    if(isNaN(dt.getTime())){ monthText.textContent = '—'; return; }
+    const m = dt.toLocaleString(undefined, { month: 'long' });
+    monthText.textContent = m;
+  }
+
+  if(dateInput){
+    dateInput.addEventListener('change', updateMonth);
+    dateInput.addEventListener('input', updateMonth);
+    updateMonth();
+  }
+
+  // Live summary (frontend-only heuristic preview)
+  const activitySel = document.querySelector('select[name="activity_type"], select.form-select');
+  const distInput = document.querySelector('input[name="distance_or_units"], input[name="distance_or_units"].form-control, input.form-control[type="text"]');
+
+  const elAct = document.getElementById('etSummaryActivity');
+  const elDist = document.getElementById('etSummaryDistance');
+  const elCO2 = document.getElementById('etSummaryCO2');
+  const elScore = document.getElementById('etGreenScore');
+
+  function parseDistance(v){
+    if(!v) return NaN;
+    const n = parseFloat(String(v).trim());
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function updatePreview(){
+    if(activitySel && elAct){
+      elAct.textContent = activitySel.options[activitySel.selectedIndex] ? activitySel.options[activitySel.selectedIndex].text : '—';
+    }
+    const d = distInput ? parseDistance(distInput.value) : NaN;
+    if(elDist){ elDist.textContent = Number.isFinite(d) ? d : '—'; }
+
+    // Simple frontend-only estimate for UI; backend calculator remains untouched.
+    if(elCO2){
+      if(!Number.isFinite(d)){ elCO2.textContent = '—'; }
+      else{
+        const factor = 0.42; // UI-only constant
+        const co2 = d * factor;
+        elCO2.textContent = co2.toFixed(2) + ' kg';
+      }
+    }
+
+    if(elScore){
+      if(!Number.isFinite(d)) elScore.textContent = '—';
+      else{
+        const score = Math.max(0, Math.min(100, Math.round(100 - (d * 2))));
+        elScore.textContent = score + ' / 100';
+      }
+    }
+  }
+
+  if(activitySel) activitySel.addEventListener('change', updatePreview);
+  if(distInput){ distInput.addEventListener('input', updatePreview); distInput.addEventListener('change', updatePreview); }
+  updatePreview();
+})();
+</script>
+{% endblock %}
+
+

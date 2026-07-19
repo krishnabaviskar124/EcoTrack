@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Calculator • EcoTrack{% endblock %}
+
+{% block content %}
+<section class="et-carbon-page" aria-label="EcoTrack Calculator">
+  <div class="et-carbon-bg" aria-hidden="true"></div>
+
+  <section class="et-carbon-grid" aria-label="Activity Input">
+    <div class="et-carbon-left" style="grid-column: 1 / -1;">
+      <div class="et-carbon-card">
+        <div class="et-carbon-card-inner">
+          <div class="et-carbon-head">
+            <div>
+              <h1 class="et-carbon-title">Activity Input (Minimal Demo)</h1>
+              <p class="et-carbon-sub">
+                Enter a few basic values. This project currently renders a working UI; emissions can be connected to
+                persistence/models later.
+              </p>
+            </div>
+            <div class="et-carbon-badge" aria-hidden="true">
+              <span class="et-carbon-badge-dot"></span>
+              <span>Emerald + Blue</span>
+            </div>
+          </div>
+
+          <form method="post" class="mt-2" aria-label="Calculator form">
+            {% csrf_token %}
+
+            <div class="et-carbon-field">
+              <label class="et-carbon-label">Vehicle type</label>
+              <div class="et-carbon-input-wrap">
+                <span class="et-carbon-ico" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                <select class="form-select" name="vehicle_type" required>
+                  <option value="petrol">Petrol</option>
+                  <option value="diesel">Diesel</option>
+                  <option value="electric">Electric</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="et-carbon-field">
+              <label class="et-carbon-label">Distance (km) per week</label>
+              <div class="et-carbon-input-wrap">
+                <span class="et-carbon-ico" aria-hidden="true"><i class="bi bi-rulers"></i></span>
+                <input type="number" min="0" step="0.1" class="form-control" name="weekly_distance_km" required />
+              </div>
+            </div>
+
+            <div class="et-carbon-field">
+              <label class="et-carbon-label">Electricity (kWh) per month</label>
+              <div class="et-carbon-input-wrap">
+                <span class="et-carbon-ico" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
+                <input type="number" min="0" step="0.1" class="form-control" name="monthly_electricity_kwh" required />
+              </div>
+            </div>
+
+            <button type="submit" class="et-carbon-btn" aria-label="Estimate footprint">
+              <span class="et-carbon-btn-text">Estimate footprint</span>
+              <span class="et-carbon-btn-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          {% if estimated %}
+            <div class="et-carbon-alert" role="alert">
+              Estimated emissions (demo): <strong>{{ estimated }}</strong>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}
+
+

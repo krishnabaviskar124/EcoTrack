@@ -1,0 +1,415 @@
+{% extends 'base.html' %}
+
+{% block title %}Activity Log • EcoTrack{% endblock %}
+
+{% block content %}
+
+<section class="et-log-page" aria-label="Premium Activity Log">
+  <div class="et-log-top-hero">
+    <div class="et-log-head">
+      <div class="et-log-head-left">
+        <h1 class="et-log-title">Premium Activity Log</h1>
+        <p class="et-log-sub">Track your carbon impact, slice by month, and manage activities instantly.</p>
+      </div>
+
+      <div class="et-log-head-actions">
+        <a class="et-log-btn et-log-btn-primary" href="{% url 'add_activity' %}">
+          <i class="bi bi-plus-circle me-2"></i>
+          Add Activity
+        </a>
+      </div>
+    </div>
+
+    <div class="et-log-summary-cards" role="group" aria-label="Premium Summary Cards">
+      <div class="et-log-summary et-glass et-anim-card">
+        <div class="et-log-summary-top">
+          <div class="et-log-summary-icon">
+            <i class="bi bi-activity"></i>
+          </div>
+          <div class="et-log-summary-label">Total Activities</div>
+        </div>
+        <div class="et-log-summary-value">{{ activities|length }}</div>
+        <div class="et-log-summary-sub">All-time entries</div>
+      </div>
+
+      <div class="et-log-summary et-glass et-anim-card">
+        <div class="et-log-summary-top">
+          <div class="et-log-summary-icon et-log-summary-icon-blue">
+            <i class="bi bi-cloud-slash"></i>
+          </div>
+          <div class="et-log-summary-label">Total CO₂ Emission</div>
+        </div>
+   <div class="et-log-summary-value">
+    {{ current_month_total|floatformat:2 }}
+</div>
+        <div class="et-log-summary-sub">kg CO₂ across all months</div>
+      </div>
+
+      <div class="et-log-summary et-glass et-anim-card">
+        <div class="et-log-summary-top">
+          <div class="et-log-summary-icon et-log-summary-icon-emerald">
+            <i class="bi bi-calendar3"></i>
+          </div>
+          <div class="et-log-summary-label">Current Month Activities</div>
+        </div>
+        {% with month_count=0 %}
+          {% for a in activities %}
+            {% if a.month == current_month_key %}
+              {% with month_count=month_count|add:1 %}
+              {% endwith %}
+            {% endif %}
+          {% endfor %}
+          <div class="et-log-summary-value">{{ month_count }}</div>
+        {% endwith %}
+        <div class="et-log-summary-sub">({{ current_month_key }})</div>
+      </div>
+
+      <div class="et-log-summary et-glass et-anim-card">
+        <div class="et-log-summary-top">
+          <div class="et-log-summary-icon et-log-summary-icon-blue2">
+            <i class="bi bi-award"></i>
+          </div>
+          <div class="et-log-summary-label">Green Score</div>
+        </div>
+        {# Heuristic score: lower current month CO₂ => higher score (0-100). #}
+        {% with score=0 %}
+          {% if current_month_total <= 1 %}
+            {% with score=100 %}{% endwith %}
+          {% elif current_month_total >= 50 %}
+            {% with score=0 %}{% endwith %}
+{% else %}
+            {% with score=50 %}{% endwith %}
+          {% endif %}
+          <div class="et-log-summary-value">{{ score }}</div>
+        {% endwith %}
+        <div class="et-log-summary-sub">Momentum for this month</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="et-log-layout">
+    <div class="et-log-main">
+
+      <div class="et-log-toolbar et-glass et-anim-card" role="search" aria-label="Search and Filter">
+        <div class="et-log-toolbar-row">
+          <div class="et-log-field">
+            <label class="et-log-label" for="etSearch">Search Activity</label>
+            <div class="et-log-input-wrap">
+              <i class="bi bi-search et-log-input-ico"></i>
+              <input id="etSearch" class="form-control et-log-input" type="search" placeholder="e.g., commuting, solar, electricity" />
+            </div>
+          </div>
+
+          <div class="et-log-field">
+            <label class="et-log-label" for="etTypeFilter">Activity Type</label>
+            <select id="etTypeFilter" class="form-select et-log-input">
+              <option value="">All types</option>
+              {% for a in activities %}
+                <option value="{{ a.activity_type }}">{{ a.activity_type }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="et-log-field">
+            <label class="et-log-label" for="etMonthFilter">Month</label>
+            <select id="etMonthFilter" class="form-select et-log-input">
+              <option value="">All months</option>
+              {% for mt in monthly_totals %}
+                <option value="{{ mt.month }}" {% if mt.month == current_month_key %}selected{% endif %}>{{ mt.month }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="et-log-field et-log-field-actions">
+            <label class="et-log-label">&nbsp;</label>
+            <button id="etClearFilters" type="button" class="et-log-btn et-log-btn-secondary">
+              <i class="bi bi-x-circle me-2"></i>
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="et-log-toolbar-hint">
+          <i class="bi bi-filter-circle me-2"></i>
+          Filtering is applied instantly on this page.
+        </div>
+      </div>
+
+      {% if activities %}
+      <div class="et-log-table-card et-glass et-anim-card" aria-label="Activity Table">
+        <div class="et-log-table-wrap">
+          <div class="et-log-table-head">
+            <div>
+              <div class="et-log-table-title">Activities</div>
+              <div class="et-log-table-sub">Manage entries with instant edit and delete actions.</div>
+            </div>
+            <div class="et-log-table-chip">
+              <i class="bi bi-clock-history me-2"></i>
+              Showing {{ activities|length }} rows
+            </div>
+          </div>
+
+<div class="table-responsive">
+            <table class="et-log-table table">
+              <thead>
+                <tr>
+                  <th class="et-sticky">Date</th>
+                  <th class="et-sticky">Activity</th>
+                  <th class="et-sticky">Distance</th>
+                  <th class="et-sticky">CO₂</th>
+                  <th class="et-sticky" style="width: 190px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="etActivityTbody">
+                {% for a in activities %}
+                  <tr class="et-log-row" data-activity="{{ a.activity_type|escape }}" data-month="{{ a.month }}" data-co2="{{ a.co2_kg|escape }}">
+                    <td>
+                      <div class="et-log-cell">
+                        <span class="et-log-cell-top">{{ a.date }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="et-log-cell">
+                        <span class="et-log-pill"><i class="bi bi-tag me-1"></i>{{ a.activity_type }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="et-log-cell">
+                        <span class="et-log-cell-top">{{ a.distance_or_units }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="et-log-cell">
+                        <span class="et-log-co2">{{ a.co2_kg|floatformat:2 }} kg</span>
+                      </div>
+                    </td>
+                    <td class="text-nowrap">
+                      <div class="et-log-actions">
+                        <a class="et-log-action et-log-action-edit" href="{% url 'edit_activity' a.id %}" aria-label="Edit">
+                          <i class="bi bi-pencil-square"></i>
+                          <span class="et-log-action-text">Edit</span>
+                        </a>
+                        <a class="et-log-action et-log-action-delete" href="{% url 'delete_activity' a.id %}" aria-label="Delete">
+                          <i class="bi bi-trash"></i>
+                          <span class="et-log-action-text">Delete</span>
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      {% else %}
+      <div class="et-log-empty et-anim-card">
+        <div class="et-log-empty-inner et-glass">
+          <div class="et-log-empty-illus" aria-hidden="true">
+            <svg viewBox="0 0 520 320" width="100%" height="100%" role="img" aria-label="No activities illustration">
+              <defs>
+                <linearGradient id="gradEmpty" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#10B981" stop-opacity="0.95" />
+                  <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.95" />
+                  <stop offset="1" stop-color="#3B82F6" stop-opacity="0.95" />
+                </linearGradient>
+                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="8" result="blur" />
+                  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.6 0"/>
+                  <feMerge>
+                    <feMergeNode/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <rect x="52" y="38" width="416" height="240" rx="26" fill="rgba(255,255,255,0.55)" stroke="rgba(255,255,255,0.75)" />
+              <path d="M130 210 C 168 148, 228 148, 260 190 C 292 232, 352 238, 390 180" fill="none" stroke="url(#gradEmpty)" stroke-width="10" stroke-linecap="round" filter="url(#softGlow)" />
+              <circle cx="150" cy="140" r="10" fill="#10B981" />
+              <circle cx="230" cy="126" r="10" fill="#2563EB" />
+              <circle cx="320" cy="154" r="10" fill="#3B82F6" />
+              <rect x="108" y="78" width="304" height="12" rx="6" fill="rgba(15,23,42,0.08)" />
+              <rect x="108" y="98" width="210" height="12" rx="6" fill="rgba(15,23,42,0.06)" />
+              <rect x="108" y="118" width="260" height="12" rx="6" fill="rgba(15,23,42,0.06)" />
+              <g opacity="0.95">
+                <path d="M416 252c10-16 10-34 0-50" stroke="rgba(16,185,129,0.45)" stroke-width="6" fill="none" stroke-linecap="round" />
+                <path d="M104 254c-12-16-12-36 0-54" stroke="rgba(37,99,235,0.35)" stroke-width="6" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="et-log-empty-text">
+            <div class="et-log-empty-title">No activities found</div>
+            <div class="et-log-empty-sub">Add your first entry to unlock your analytics dashboard.</div>
+
+            <a class="et-log-btn et-log-btn-primary" href="/activities/add/">
+              <i class="bi bi-plus-lg me-2"></i>
+              Add First Activity
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <aside class="et-log-side" aria-label="Monthly Progress and Tips">
+      <div class="et-log-side-stack">
+        <div class="et-log-side-card et-glass et-anim-card">
+          <div class="et-log-side-head">
+            <div>
+              <div class="et-log-side-title">Monthly Progress</div>
+              <div class="et-log-side-sub">This month’s carbon snapshot</div>
+            </div>
+            <div class="et-log-side-chip"><i class="bi bi-calendar3 me-2"></i>{{ current_month_key }}</div>
+          </div>
+
+          <div class="et-log-side-metrics">
+            <div class="et-log-side-metric">
+              <div class="et-log-side-metric-key">Current Month CO₂</div>
+              <div class="et-log-side-metric-val">{{ current_month_total|floatformat:2 }} kg</div>
+            </div>
+            <div class="et-log-side-metric">
+              <div class="et-log-side-metric-key">All months recorded</div>
+              <div class="et-log-side-metric-val">{{ monthly_totals|length }}</div>
+            </div>
+          </div>
+
+          <div class="et-log-side-bar">
+            <div class="et-log-side-bar-track" aria-hidden="true">
+              {# Progress heuristic based on total in current month #}
+              {% with pct=0 %}
+                {% if current_month_total <= 1 %}
+                  {% with pct=12 %}{% endwith %}
+                {% elif current_month_total >= 50 %}
+                  {% with pct=100 %}{% endwith %}
+                {% else %}
+                  {% with pct=current_month_total|floatformat:0 %}{% endwith %}
+                {% endif %}
+                <div class="et-log-side-bar-fill" style="width: {{ pct }}%;"></div>
+              {% endwith %}
+            </div>
+            <div class="et-log-side-bar-foot">
+              <span class="et-log-side-bar-label">Carbon load</span>
+              <span class="et-log-side-bar-val">{{ current_month_total|floatformat:2 }} kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="et-log-side-card et-glass et-anim-card">
+          <div class="et-log-side-head">
+            <div>
+              <div class="et-log-side-title">Top Eco Tip</div>
+              <div class="et-log-side-sub">Small change, big impact</div>
+            </div>
+            <div class="et-log-side-chip et-log-side-chip-blue"><i class="bi bi-lightbulb me-2"></i>Pro</div>
+          </div>
+
+          <div class="et-log-tips">
+            <div class="et-log-tip">
+              <div class="et-log-tip-ico"><i class="bi bi-leaf"></i></div>
+              <div>
+                <div class="et-log-tip-title">Choose greener transit</div>
+                <div class="et-log-tip-sub">When possible, combine trips and use low-carbon options to reduce monthly CO₂ faster.</div>
+              </div>
+            </div>
+            <div class="et-log-tip">
+              <div class="et-log-tip-ico et-log-tip-ico-blue"><i class="bi bi-lightning-charge"></i></div>
+              <div>
+                <div class="et-log-tip-title">Audit energy habits</div>
+                <div class="et-log-tip-sub">Track energy-heavy activities and smooth usage patterns for better efficiency.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="et-log-side-card et-glass et-anim-card">
+          <div class="et-log-side-head">
+            <div>
+              <div class="et-log-side-title">Green Score</div>
+              <div class="et-log-side-sub">Your monthly eco momentum</div>
+            </div>
+            <div class="et-log-side-chip et-log-side-chip-emerald"><i class="bi bi-award me-2"></i>Score</div>
+          </div>
+
+          <div class="et-log-score-big">
+
+    {% if current_month_total <= 1 %}
+        <div class="et-log-score-value">100</div>
+
+    {% elif current_month_total >= 50 %}
+        <div class="et-log-score-value">0</div>
+
+    {% else %}
+        <div class="et-log-score-value">50</div>
+
+    {% endif %}
+
+    <div class="et-log-score-sub">
+        Based on current month CO₂
+    </div>
+
+</div>
+          <div class="et-log-side-actions">
+            <a class="et-log-btn et-log-btn-ghost" href="/advisor/">
+              <i class="bi bi-brain me-2"></i>
+              Improve With Advisor
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</section>
+
+<script>
+(function(){
+  const tbody = document.getElementById('etActivityTbody');
+  if(!tbody) return;
+
+  const rows = Array.from(tbody.querySelectorAll('tr.et-log-row'));
+  const searchEl = document.getElementById('etSearch');
+  const typeEl = document.getElementById('etTypeFilter');
+  const monthEl = document.getElementById('etMonthFilter');
+  const clearBtn = document.getElementById('etClearFilters');
+
+  function applyFilters(){
+    const q = (searchEl?.value || '').toLowerCase().trim();
+    const t = typeEl?.value || '';
+    const m = monthEl?.value || '';
+
+    rows.forEach(r => {
+      const text = (r.textContent || '').toLowerCase();
+      const rt = r.getAttribute('data-activity') || '';
+      const rm = r.getAttribute('data-month') || '';
+
+      const matchSearch = !q || text.includes(q);
+      const matchType = !t || rt === t;
+      const matchMonth = !m || rm === m;
+
+      const show = matchSearch && matchType && matchMonth;
+      r.style.display = show ? '' : 'none';
+    });
+  }
+
+  function bind(){
+    if(searchEl) searchEl.addEventListener('input', applyFilters);
+    if(typeEl) typeEl.addEventListener('change', applyFilters);
+    if(monthEl) monthEl.addEventListener('change', applyFilters);
+    if(clearBtn) clearBtn.addEventListener('click', function(){
+      if(searchEl) searchEl.value = '';
+      if(typeEl) typeEl.value = '';
+      if(monthEl) monthEl.value = '';
+      applyFilters();
+    });
+  }
+
+  bind();
+  applyFilters();
+})();
+</script>
+
+{% endblock %}
+

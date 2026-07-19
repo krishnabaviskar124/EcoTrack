@@ -1,0 +1,645 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard • EcoTrack{% endblock %}
+
+{% block content %}
+
+<style>
+  /* Minimal inline guard to avoid layout flash before CSS loads */
+</style>
+
+<!-- PREMIUM DASHBOARD LAYOUT (SaaS / Glass) -->
+<section class="et-page">
+  <div class="et-bg" aria-hidden="true">
+    <div class="et-bg-grid"></div>
+    <div class="et-bg-orb et-orb-a"></div>
+    <div class="et-bg-orb et-orb-b"></div>
+    <div class="et-bg-orb et-orb-c"></div>
+    <div class="et-bg-lines"></div>
+  </div>
+
+  <header class="et-hero">
+    <div class="et-hero-inner">
+        <div class="et-hero-left">
+          <div class="et-pill">
+            <span class="et-pill-dot" aria-hidden="true"></span>
+            <span class="et-pill-text">Premium overview</span>
+          </div>
+
+          <h1 class="et-h1">
+            Welcome back 👋
+          </h1>
+
+          <p class="et-lead">
+            Track your carbon footprint, monitor progress and achieve your sustainability goals.
+          </p>
+
+          <div class="et-hero-stats4" role="group" aria-label="Dashboard summary">
+            <article class="et-hero-stat-card et-hero-stat-emerald" tabindex="0">
+              <div class="et-hero-stat-top">
+                <span class="et-hero-stat-ico" aria-hidden="true">🌱</span>
+                <div class="et-hero-stat-title">Carbon Saved</div>
+              </div>
+              <div class="et-hero-stat-value">24.8 kg CO₂</div>
+              <div class="et-hero-stat-sub">This month</div>
+            </article>
+
+            <article class="et-hero-stat-card et-hero-stat-blue" tabindex="0">
+              <div class="et-hero-stat-top">
+                <span class="et-hero-stat-ico" aria-hidden="true">⚡</span>
+                <div class="et-hero-stat-title">Activities Logged</div>
+              </div>
+              <div class="et-hero-stat-value">18 Activities</div>
+              <div class="et-hero-stat-sub">Total sessions</div>
+            </article>
+
+            <article class="et-hero-stat-card et-hero-stat-emerald" tabindex="0">
+              <div class="et-hero-stat-top">
+                <span class="et-hero-stat-ico" aria-hidden="true">🌍</span>
+                <div class="et-hero-stat-title">Green Score</div>
+              </div>
+              <div class="et-hero-stat-value">82 / 100</div>
+              <div class="et-hero-stat-sub">Overall rank</div>
+            </article>
+
+            <article class="et-hero-stat-card et-hero-stat-blue" tabindex="0">
+              <div class="et-hero-stat-top">
+                <span class="et-hero-stat-ico" aria-hidden="true">📈</span>
+                <div class="et-hero-stat-title">Monthly Progress</div>
+              </div>
+              <div class="et-hero-stat-value">+18%</div>
+              <div class="et-hero-stat-sub">Momentum</div>
+            </article>
+          </div>
+
+          <div class="et-hero-actions">
+            <a class="et-btn et-btn-primary" href="/activities/add/">
+              <i class="bi bi-calculator" aria-hidden="true"></i>
+              Add activity
+            </a>
+            <a class="et-btn et-btn-secondary" href="{% url 'dashboard_advisor' %}">
+              <i class="bi bi-lightbulb" aria-hidden="true"></i>
+              Eco Advisor
+            </a>
+          </div>
+
+        </div>
+
+      <div class="et-hero-right">
+        <div class="et-hero-premium-right">
+          <div class="et-illustration-card" aria-hidden="true">
+            
+            <div class="et-illustration-glass"></div>
+            <svg class="et-illustration" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eco illustration">
+              <defs>
+                <linearGradient id="g1" x1="70" y1="90" x2="470" y2="470" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34D399" stop-opacity="0.95"/>
+                  <stop offset="0.55" stop-color="#2563EB" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#60A5FA" stop-opacity="0.65"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="120" y1="140" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#10B981" stop-opacity="0.35"/>
+                  <stop offset="1" stop-color="#2563EB" stop-opacity="0.15"/>
+                </linearGradient>
+                <filter id="blur" x="-50" y="-50" width="620" height="620" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation="18"/>
+                </filter>
+              </defs>
+
+              <path d="M256 54C200 110 160 170 162 232C164 294 204 338 256 404C308 338 348 294 350 232C352 170 312 110 256 54Z" fill="url(#g2)"/>
+
+              <path d="M116 276C160 212 202 178 256 178C310 178 352 212 396 276C418 308 418 346 396 378C362 426 312 456 256 456C200 456 150 426 116 378C94 346 94 308 116 276Z" fill="url(#g1)" fill-opacity="0.22"/>
+
+              <g filter="url(#blur)">
+                <circle cx="170" cy="170" r="28" fill="#10B981" fill-opacity="0.25"/>
+                <circle cx="390" cy="210" r="34" fill="#2563EB" fill-opacity="0.18"/>
+                <circle cx="250" cy="390" r="44" fill="#10B981" fill-opacity="0.14"/>
+              </g>
+
+              <path d="M258 148C290 188 320 215 358 228C358 228 310 248 282 286C254 324 250 372 250 372C250 372 214 346 204 308C194 270 206 226 258 148Z" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+              <path d="M204 308C222 306 246 316 264 332C286 352 296 372 296 372" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+              <path d="M358 228C334 232 314 246 300 264C284 285 272 312 272 336" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+
+              <path d="M92 360C122 330 158 318 202 318" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+              <path d="M318 318C362 318 398 330 428 360" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+
+              <path d="M256 92L266 120L296 130L266 140L256 168L246 140L216 130L246 120L256 92Z" fill="rgba(255,255,255,0.55)"/>
+            </svg>
+          </div>
+
+          <div class="et-hero-premium-chips" aria-label="Premium insights">
+            <div class="et-info-chip et-chip-emerald">
+              <span class="et-chip-emoji" aria-hidden="true">🟢</span>
+              <div>
+                <div class="et-chip-title">Emerald Impact</div>
+                <div class="et-chip-sub">Your eco impact is improving this month.</div>
+              </div>
+            </div>
+
+            <div class="et-info-chip et-chip-blue">
+              <span class="et-chip-emoji" aria-hidden="true">🔵</span>
+              <div>
+                <div class="et-chip-title">Smart Insights</div>
+                <div class="et-chip-sub">Transport contributes the most to your emissions. Consider public transport for a better score.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP: analytics cards + circular progress -->
+  <div class="et-section">
+    <div class="et-grid-4">
+      <article class="et-glass et-analytics-card">
+        <div class="et-card-top">
+          <div class="et-card-label">Total activities</div>
+          <div class="et-card-icon et-card-icon-emerald" aria-hidden="true">
+            <i class="bi bi-clipboard-data"></i>
+          </div>
+        </div>
+        <div class="et-card-value" id="etStatTotalActivities">—</div>
+        <div class="et-card-desc">All logged eco sessions</div>
+        <a class="et-card-link" href="/activities/log/">
+          View log <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <article class="et-glass et-analytics-card">
+        <div class="et-card-top">
+          <div class="et-card-label">Total CO₂</div>
+          <div class="et-card-icon et-card-icon-blue" aria-hidden="true">
+            <i class="bi bi-cloud-slash"></i>
+          </div>
+        </div>
+        <div class="et-card-value" id="etStatTotalCo2">—</div>
+        <div class="et-card-desc">Cumulative emissions</div>
+        <button class="et-card-link" type="button" onclick="window.ecoToast && window.ecoToast('Insights are ready when your data is available.','success')">
+          Load insights <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </article>
+
+      <article class="et-glass et-analytics-card">
+        <div class="et-card-top">
+          <div class="et-card-label">Green score</div>
+          <div class="et-card-icon et-card-icon-amber" aria-hidden="true">
+            <i class="bi bi-award"></i>
+          </div>
+        </div>
+        <div class="et-card-value" id="etStatGreenScore">—</div>
+        <div class="et-card-desc">A simple sustainability indicator</div>
+        <a class="et-card-link" href="{% url 'dashboard_advisor' %}">
+          Advisor tips <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <article class="et-glass et-progress-card">
+        <div class="et-progress-head">
+          <div>
+            <div class="et-card-label">Monthly progress</div>
+            <div class="et-card-desc">Your momentum this cycle</div>
+          </div>
+          <div class="et-chip">Cycle</div>
+        </div>
+
+        <div class="et-progress-body">
+          <div class="et-progress-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="et-ring-svg">
+              <defs>
+                <linearGradient id="ringGrad" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#10B981" stop-opacity="0.95"/>
+                  <stop offset="0.6" stop-color="#2563EB" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#60A5FA" stop-opacity="0.65"/>
+                </linearGradient>
+              </defs>
+              <circle class="et-ring-track" cx="60" cy="60" r="45"></circle>
+              <circle class="et-ring-bar" cx="60" cy="60" r="45"></circle>
+            </svg>
+            <div class="et-ring-text">
+              <div class="et-ring-value" id="etRingValue">18%</div>
+              <div class="et-ring-sub" id="etRingLabel">Improving</div>
+            </div>
+          </div>
+
+          <div class="et-progress-stats">
+            <div class="et-stat-line">
+              <span class="et-stat-key">Goal completion</span>
+              <span class="et-stat-val" id="etGoalCompletion">18%</span>
+            </div>
+            <div class="et-stat-line">
+              <span class="et-stat-key">Trend</span>
+              <span class="et-stat-val et-stat-up">
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i> Stable
+              </span>
+            </div>
+            <div class="et-stat-line">
+              <span class="et-stat-key">Focus</span>
+              <span class="et-stat-val">Transport</span>
+            </div>
+
+            <div class="et-progress-actions">
+              <a class="et-btn et-btn-ghost" href="/activities/add/">
+                Update now <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT GRID -->
+  <div class="et-main">
+    <div class="et-grid-12">
+      <section class="et-col-8">
+        <div class="et-glass et-chart-panel">
+          <div class="et-panel-head">
+            <div>
+              <div class="et-panel-kicker">Analytics</div>
+              <div class="et-panel-title">Emissions trend</div>
+            </div>
+            <div class="et-panel-badges">
+              <div class="et-pill-mini"><i class="bi bi-pie-chart" aria-hidden="true"></i> Monthly</div>
+              <div class="et-pill-mini et-pill-mini-blue">Chart.js</div>
+            </div>
+          </div>
+
+          <div class="et-chart-area">
+            <div class="et-chart-empty" id="etMonthlyChartEmpty">
+              <div class="et-empty-inner">
+                <div class="et-empty-ico" aria-hidden="true"><i class="bi bi-hourglass-split"></i></div>
+                <div>
+                  <div class="et-empty-title">No backend dataset detected</div>
+                  <div class="et-empty-sub">We’ll still render a premium placeholder chart.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="et-chart-canvas-wrap">
+              <canvas id="etMonthlyChart" aria-label="Monthly emissions chart"></canvas>
+            </div>
+          </div>
+
+          <div class="et-panel-foot">
+            <div class="et-foot-hint">Tip: Add activities to see real analytics.</div>
+            <button class="et-link-btn" type="button" onclick="window.ecoToast && window.ecoToast('Chart updated. (Demo mode placeholder)','success')">
+              Refresh <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="et-col-4">
+        <div class="et-glass et-chart-panel">
+          <div class="et-panel-head">
+            <div>
+              <div class="et-panel-kicker">Breakdown</div>
+              <div class="et-panel-title">Activity mix</div>
+            </div>
+          </div>
+
+          <div class="et-chart-area">
+            <div class="et-chart-empty" id="etPieChartEmpty">
+              <div class="et-empty-inner">
+                <div class="et-empty-ico" aria-hidden="true"><i class="bi bi-layers"></i></div>
+                <div>
+                  <div class="et-empty-title">Placeholder visualization</div>
+                  <div class="et-empty-sub">Will switch to real data when available.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="et-chart-canvas-wrap">
+              <canvas id="etPieChart" aria-label="Activity type pie chart"></canvas>
+            </div>
+          </div>
+
+          <div class="et-metric-row">
+            <div class="et-metric">
+              <div class="et-metric-key">Top category</div>
+              <div class="et-metric-val" id="etTopCategory">—</div>
+            </div>
+            <div class="et-metric">
+              <div class="et-metric-key">Diversity</div>
+              <div class="et-metric-val" id="etMixDiversity">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activities + Quick Actions -->
+      <section class="et-col-7">
+        <div class="et-glass et-list-panel">
+          <div class="et-panel-head">
+            <div>
+              <div class="et-panel-kicker">Activity</div>
+              <div class="et-panel-title">Recent activities</div>
+            </div>
+            <div class="et-panel-badges">
+              <div class="et-pill-mini">Latest</div>
+            </div>
+          </div>
+
+          <div class="et-list" role="list">
+            <div class="et-list-row" role="listitem">
+              <div class="et-list-dot et-dot-emerald" aria-hidden="true"></div>
+              <div class="et-list-main">
+                <div class="et-list-title">Commute update</div>
+                <div class="et-list-sub">2h • Transport • Estimated impact refreshed</div>
+              </div>
+              <div class="et-list-meta">Today</div>
+            </div>
+
+            <div class="et-list-row" role="listitem">
+              <div class="et-list-dot et-dot-blue" aria-hidden="true"></div>
+              <div class="et-list-main">
+                <div class="et-list-title">Groceries logged</div>
+                <div class="et-list-sub">450g • Food • Meal plan improved</div>
+              </div>
+              <div class="et-list-meta">Yesterday</div>
+            </div>
+
+            <div class="et-list-row" role="listitem">
+              <div class="et-list-dot et-dot-amber" aria-hidden="true"></div>
+              <div class="et-list-main">
+                <div class="et-list-title">Energy check</div>
+                <div class="et-list-sub">1h • Home • Usage optimized</div>
+              </div>
+              <div class="et-list-meta">3 days</div>
+            </div>
+
+            <div class="et-list-row" role="listitem">
+              <div class="et-list-dot et-dot-cyan" aria-hidden="true"></div>
+              <div class="et-list-main">
+                <div class="et-list-title">Recycling session</div>
+                <div class="et-list-sub">Mixed materials • Community • Impact tracked</div>
+              </div>
+              <div class="et-list-meta">Last week</div>
+            </div>
+          </div>
+
+          <div class="et-panel-foot">
+            <a class="et-link-btn et-link-btn-primary" href="/activities/log/">
+              Open full activity log <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="et-col-5">
+        <div class="et-glass et-quick-panel">
+          <div class="et-panel-head">
+            <div>
+              <div class="et-panel-kicker">Actions</div>
+              <div class="et-panel-title">Quick actions</div>
+            </div>
+          </div>
+
+          <div class="et-actions-grid">
+            <a class="et-action" href="/activities/add/">
+              <div class="et-action-ico et-action-ico-emerald" aria-hidden="true"><i class="bi bi-plus-circle"></i></div>
+              <div class="et-action-body">
+                <div class="et-action-title">Add activity</div>
+                <div class="et-action-sub">Log anything in seconds</div>
+              </div>
+              <i class="bi bi-arrow-right-short et-action-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a class="et-action" href="/activities/log/">
+              <div class="et-action-ico et-action-ico-blue" aria-hidden="true"><i class="bi bi-list-check"></i></div>
+              <div class="et-action-body">
+                <div class="et-action-title">View log</div>
+                <div class="et-action-sub">Audit your footprint</div>
+              </div>
+              <i class="bi bi-arrow-right-short et-action-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a class="et-action" href="{% url 'dashboard_advisor' %}">
+              <div class="et-action-ico et-action-ico-emerald" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
+              <div class="et-action-body">
+                <div class="et-action-title">Ask advisor</div>
+                <div class="et-action-sub">Personalized eco tips</div>
+              </div>
+              <i class="bi bi-arrow-right-short et-action-arrow" aria-hidden="true"></i>
+            </a>
+
+            <button class="et-action et-action-button" type="button" onclick="window.ecoToast && window.ecoToast('Generating a weekly sustainability plan…','success')">
+              <div class="et-action-ico et-action-ico-blue" aria-hidden="true"><i class="bi bi-stars"></i></div>
+              <div class="et-action-body">
+                <div class="et-action-title">Generate weekly plan</div>
+                <div class="et-action-sub">Demo mode placeholder</div>
+              </div>
+              <i class="bi bi-arrow-right-short et-action-arrow" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Eco Tips widget -->
+      <section class="et-col-12">
+        <div class="et-glass et-tips-panel">
+          <div class="et-tips-head">
+            <div>
+              <div class="et-panel-kicker">Eco Tips</div>
+              <div class="et-panel-title">Small changes, measurable impact</div>
+            </div>
+            <div class="et-tips-controls">
+              <button class="et-btn et-btn-chip" type="button" id="etNextTipBtn">
+                <i class="bi bi-shuffle" aria-hidden="true"></i>
+                Next tip
+              </button>
+            </div>
+          </div>
+
+          <div class="et-tips-body">
+            <div class="et-tip-card">
+              <div class="et-tip-ico" aria-hidden="true"><i class="bi bi-leaf"></i></div>
+              <div>
+                <div class="et-tip-title" id="etTipTitle">Loading tips…</div>
+                <div class="et-tip-text" id="etTipText">—</div>
+              </div>
+            </div>
+
+            <div class="et-tips-rows">
+              <div class="et-tip-row">
+                <div class="et-tip-row-badge et-tip-row-badge-emerald">1</div>
+                <div>
+                  <div class="et-tip-row-title">Prefer low-impact commute</div>
+                  <div class="et-tip-row-sub">Walk, cycle, or group trips when possible.</div>
+                </div>
+              </div>
+              <div class="et-tip-row">
+                <div class="et-tip-row-badge et-tip-row-badge-blue">2</div>
+                <div>
+                  <div class="et-tip-row-title">Cut food waste</div>
+                  <div class="et-tip-row-sub">Plan meals and store leftovers efficiently.</div>
+                </div>
+              </div>
+              <div class="et-tip-row">
+                <div class="et-tip-row-badge et-tip-row-badge-amber">3</div>
+                <div>
+                  <div class="et-tip-row-title">Optimize home energy</div>
+                  <div class="et-tip-row-sub">Small tweaks: thermostat & efficient habits.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+  (function(){
+    // ------- Placeholder stats: keep UI stable even without backend datasets -------
+    const setText = (id, value) => { const el = document.getElementById(id); if(el) el.textContent = value; };
+    setText('etStatTotalActivities','—');
+    setText('etStatTotalCo2','—');
+    setText('etStatGreenScore','—');
+    setText('etTopCategory','Transport');
+    setText('etMixDiversity','Balanced');
+
+    // ------- Circular progress -------
+    const bar = document.querySelector('.et-ring-bar');
+    const ringVal = document.getElementById('etRingValue');
+    const goal = document.getElementById('etGoalCompletion');
+    const demoProgress = 18; // placeholder
+    if(bar){
+      const r = 45;
+      const c = 2 * Math.PI * r;
+      bar.style.strokeDasharray = String(c);
+      bar.style.strokeDashoffset = String(c - (c * demoProgress/100));
+      bar.style.stroke = 'url(#ringGrad)';
+    }
+    if(ringVal) ringVal.textContent = demoProgress + '%';
+    if(goal) goal.textContent = demoProgress + '%';
+
+    // ------- Chart.js placeholders -------
+    const makeMonthly = () => {
+      const canvas = document.getElementById('etMonthlyChart');
+      const empty = document.getElementById('etMonthlyChartEmpty');
+      if(!canvas || !window.Chart) return;
+
+      const labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const data = labels.map((_,i)=> {
+        // deterministic smooth-ish demo series
+        const base = 38;
+        const wave = 9*Math.sin(i/1.7);
+        const trend = i*0.55;
+        return Math.max(12, Math.round(base + wave + trend));
+      });
+
+      if(empty){ empty.style.display = 'none'; }
+
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0,0,0,220);
+      gradient.addColorStop(0,'rgba(16,185,129,0.55)');
+      gradient.addColorStop(0.5,'rgba(37,99,235,0.45)');
+      gradient.addColorStop(1,'rgba(96,165,250,0.20)');
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Emissions (kg CO₂e)',
+            data: data,
+            borderColor: 'rgba(37,99,235,0.95)',
+            backgroundColor: 'rgba(37,99,235,0.12)',
+            tension: 0.35,
+            fill: true,
+            pointRadius: 0,
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: { mode: 'index', intersect: false }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: 'rgba(15,23,42,0.55)', font: { family: 'Poppins' } } },
+            y: { grid: { color: 'rgba(15,23,42,0.06)' }, ticks: { color: 'rgba(15,23,42,0.55)', font: { family: 'Poppins' } } }
+          }
+        }
+      });
+    };
+
+    const makePie = () => {
+      const canvas = document.getElementById('etPieChart');
+      const empty = document.getElementById('etPieChartEmpty');
+      if(!canvas || !window.Chart) return;
+
+      if(empty){ empty.style.display = 'none'; }
+
+      const ctx = canvas.getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Transport','Food','Home','Other'],
+          datasets: [{
+            data: [42, 28, 20, 10],
+            backgroundColor: [
+              'rgba(16,185,129,0.85)',
+              'rgba(37,99,235,0.80)',
+              'rgba(96,165,250,0.55)',
+              'rgba(16,185,129,0.35)'
+            ],
+            borderColor: 'rgba(255,255,255,0.55)',
+            borderWidth: 2,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx)=> ctx.label + ': ' + ctx.raw + '%' } }
+          },
+          cutout: '68%'
+        }
+      });
+    };
+
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', ()=>{ makeMonthly(); makePie(); });
+    } else {
+      makeMonthly(); makePie();
+    }
+
+    // ------- Eco tips (client-side demo) -------
+    const tips = [
+      {t:'Make trips smarter', x:'Combine errands into fewer routes to reduce transport emissions.'},
+      {t:'Choose plant-forward meals', x:'Even one meal a day with less meat can improve your footprint.'},
+      {t:'Optimize energy usage', x:'Lower heating/cooling by 1–2°C and use efficient settings.'},
+      {t:'Waste less, store better', x:'Plan portions and refrigerate leftovers quickly.'},
+      {t:'Reduce single-use habits', x:'Bring a reusable bottle and containers for daily routines.'}
+    ];
+
+    let idx = Math.floor(Math.random() * tips.length);
+    const titleEl = document.getElementById('etTipTitle');
+    const textEl = document.getElementById('etTipText');
+    const renderTip = () => {
+      const tip = tips[idx % tips.length];
+      if(titleEl) titleEl.textContent = tip.t;
+      if(textEl) textEl.textContent = tip.x;
+    };
+
+    renderTip();
+    const btn = document.getElementById('etNextTipBtn');
+    if(btn){
+      btn.addEventListener('click', ()=>{ idx++; renderTip(); });
+    }
+
+  })();
+</script>
+
+{% endblock %}
+

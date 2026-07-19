@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+{% block title %}Login • EcoTrack{% endblock %}
+
+{% block content %}
+<div class="et-login-page">
+  <div class="et-login-bg-orb et-login-orb-a" aria-hidden="true"></div>
+  <div class="et-login-bg-orb et-login-orb-b" aria-hidden="true"></div>
+  <div class="et-login-bg-grid" aria-hidden="true"></div>
+
+  <div class="et-login-container">
+    <section class="et-login-split" aria-label="EcoTrack Premium Login">
+      <!-- LEFT: Premium illustration panel -->
+      <div class="et-login-left">
+        <div class="et-login-left-card" role="presentation">
+          <div class="et-login-illus-glass" aria-hidden="true"></div>
+          <div class="et-login-illus" aria-hidden="true">
+            <!-- Eco illustration (inline SVG so no asset dependencies) -->
+            <svg viewBox="0 0 520 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#10B981" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#3B82F6" stop-opacity="0.85"/>
+                </linearGradient>
+                <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#60A5FA" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#10B981" stop-opacity="0.18"/>
+                </linearGradient>
+                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Background blobs -->
+              <path d="M72 310 C110 215, 185 155, 265 168 C340 180, 402 250, 410 318 C418 385, 360 410, 282 406 C208 402, 50 392, 72 310 Z" fill="url(#gSky)"/>
+
+              <!-- Floating leaf -->
+              <g filter="url(#softGlow)">
+                <path d="M270 85 C190 95, 135 165, 135 235 C135 285, 172 320, 225 320 C290 320, 355 280, 385 220 C414 165, 370 78, 270 85 Z" fill="url(#gLeaf)" opacity="0.95"/>
+                <path d="M164 246 C224 236, 284 206, 345 155" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+                <path d="M184 274 C250 262, 305 242, 360 198" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Tree trunk -->
+              <path d="M250 325 C240 350, 230 370, 225 405 C235 415, 255 418, 275 412 C275 385, 270 360, 265 335 Z" fill="#0B1220" fill-opacity="0.35"/>
+
+              <!-- Small sparkles -->
+              <g opacity="0.9">
+                <circle cx="110" cy="150" r="6" fill="#10B981"/>
+                <circle cx="410" cy="145" r="5" fill="#3B82F6"/>
+                <circle cx="395" cy="255" r="7" fill="#60A5FA"/>
+                <circle cx="135" cy="260" r="4" fill="#2563EB"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="et-login-left-content">
+            <div class="et-login-welcome">Welcome to <span class="et-login-brand-accent">EcoTrack</span></div>
+            <p class="et-login-sub">Premium tracking for your eco-impact — cleaner insights, faster habits.</p>
+
+            <ul class="et-login-features" aria-label="Premium features">
+              <li>
+                <span class="et-login-feature-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>Actionable insights</span>
+              </li>
+              <li>
+                <span class="et-login-feature-ico et-login-feature-ico-blue" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C8.13 2 5 5.13 5 9C5 17 12 22 12 22C12 22 19 17 19 9C19 5.13 15.87 2 12 2Z" stroke="#3B82F6" stroke-width="2"/>
+                    <path d="M9.5 10C10.2 8.9 11.3 8.3 12.6 8.4" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Premium experience</span>
+              </li>
+              <li>
+                <span class="et-login-feature-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 19L20 19" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6 16L6 8C6 6.343 7.343 5 9 5H15C16.657 5 18 6.343 18 8V16" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M10 10H14" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Secure sign-in</span>
+              </li>
+            </ul>
+
+            <div class="et-login-left-badges" aria-label="Highlights">
+              <div class="et-login-badge">
+                <span class="et-login-badge-dot" aria-hidden="true"></span>
+                <span>Emerald + Blue</span>
+              </div>
+              <div class="et-login-badge et-login-badge-blue">
+                <span class="et-login-badge-dot et-login-badge-dot-blue" aria-hidden="true"></span>
+                <span>Glass UI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Glassmorphism login card -->
+      <div class="et-login-right">
+        <div class="et-login-card">
+          <div class="et-login-card-inner">
+            <div class="et-login-logo" aria-hidden="true">
+              <span class="et-login-logo-mark">Eco</span>
+              <span class="et-login-logo-track">Track</span>
+            </div>
+
+            <h1 class="et-login-title">Welcome Back</h1>
+            <p class="et-login-card-sub">Sign in to continue your Eco journey.</p>
+
+            <form method="post" novalidate>
+              {% csrf_token %}
+
+              {% if form.non_field_errors %}
+                <div class="et-login-alert" role="alert">
+                  {{ form.non_field_errors }}
+                </div>
+              {% endif %}
+
+              <div class="et-login-field">
+                <div class="et-login-input-wrap">
+                  <span class="et-login-input-ico" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 6H20V18H4V6Z" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M4 7L12 13L20 7" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <input
+                    class="et-login-input"
+                    type="email"
+                    name="email"
+                    value="{{ form.data.email|default:'' }}"
+                    required
+                    autocomplete="email"
+                    inputmode="email"
+                  />
+                </div>
+                {% if form.username.errors %}
+                  <div class="et-login-error">{{ form.username.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <div class="et-login-field">
+                <div class="et-login-input-wrap">
+                  <span class="et-login-input-ico" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 11V7C7 4.79086 8.79086 3 11 3H13C15.2091 3 17 4.79086 17 7V11" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M7 11H17V21H7V11Z" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M12 15V17" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <input
+                    id="etPassword"
+                    class="et-login-input"
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                  />
+
+                  <button
+                    type="button"
+                    class="et-login-toggle"
+                    data-toggle-password="etPassword"
+                    aria-label="Show password"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M2 12S5.5 5 12 5C18.5 5 22 12 22 12S18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="#2563EB" stroke-width="2"/>
+                      <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#10B981" stroke-width="2"/>
+                    </svg>
+                    <span class="et-login-toggle-text">Show</span>
+                  </button>
+                </div>
+                {% if form.password.errors %}
+                  <div class="et-login-error">{{ form.password.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <div class="et-login-row">
+                <label class="et-login-remember">
+                  <input type="checkbox" name="remember_me" />
+                  <span>Remember Me</span>
+                </label>
+
+                <a class="et-login-forgot" href="#" onclick="return false;">Forgot Password?</a>
+              </div>
+
+              <button id="etLoginBtn" class="et-login-btn et-btn-primary" type="submit">
+                <span class="et-login-btn-text">Premium Login</span>
+                <span class="et-login-btn-spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="et-login-register">
+                <span>New to EcoTrack?</span>
+                <a href="{% url 'accounts_register' %}">Register account</a>
+              </div>
+
+              <!-- Keep Django functionality exactly as-is: no backend logic changes -->
+            </form>
+          </div>
+        </div>
+
+        <div class="et-login-powered">
+          <span class="et-login-powered-dot" aria-hidden="true"></span>
+          <span>Premium by EcoTrack • Emerald + Royal Blue</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('etLoginBtn');
+      const spinner = btn ? btn.querySelector('.et-login-btn-spinner') : null;
+      const text = btn ? btn.querySelector('.et-login-btn-text') : null;
+
+      function setLoading(isLoading){
+        if(!btn) return;
+        if(isLoading){
+          if(btn.disabled) return;
+          btn.disabled = true;
+          if(spinner) spinner.classList.add('is-on');
+          if(text) text.textContent = 'Logging in...';
+        } else {
+          btn.disabled = false;
+          if(spinner) spinner.classList.remove('is-on');
+          if(text && btn.dataset.originalText){
+            text.textContent = btn.dataset.originalText;
+          } else if(text){
+            text.textContent = 'Premium Login';
+          }
+        }
+      }
+
+      if(btn){
+        if(!btn.dataset.originalText && text){
+          btn.dataset.originalText = text.textContent;
+        }
+
+        // Only show loading when the form actually submits.
+        const form = btn.closest('form');
+        if(form){
+          form.addEventListener('submit', function(){
+            setLoading(true);
+          });
+        }
+
+        // Restore on BFCache/back-forward or any page re-show.
+        window.addEventListener('pageshow', function(){
+          setLoading(false);
+        });
+
+        // Restore immediately on initial render.
+        setLoading(false);
+      }
+
+
+      document.querySelectorAll('[data-toggle-password]').forEach(function(t){
+        t.addEventListener('click', function(){
+          const id = t.getAttribute('data-toggle-password');
+          const input = document.getElementById(id);
+          if(!input) return;
+
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+
+          const label = t.querySelector('.et-login-toggle-text');
+          if(label) label.textContent = isPassword ? 'Hide' : 'Show';
+          t.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      });
+
+      // Animations on load
+      try{
+        const left = document.querySelector('.et-login-left');
+        const right = document.querySelector('.et-login-right');
+        if(left) left.classList.add('is-in');
+        if(right) right.classList.add('is-in');
+      }catch(e){}
+    })();
+  </script>
+</div>
+{% endblock %}
+

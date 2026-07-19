@@ -1,0 +1,513 @@
+{% extends 'base.html' %}
+{% block title %}Register • EcoTrack{% endblock %}
+
+{% block content %}
+<div class="et-login-page et-register-page">
+  <div class="et-login-bg-orb et-login-orb-a" aria-hidden="true"></div>
+  <div class="et-login-bg-orb et-login-orb-b" aria-hidden="true"></div>
+  <div class="et-login-bg-grid" aria-hidden="true"></div>
+
+  <div class="et-login-container">
+    <section class="et-login-split et-register-split" aria-label="EcoTrack Premium Register">
+      <!-- LEFT: Premium illustration panel (same style as login) -->
+      <div class="et-login-left et-register-left">
+        <div class="et-login-left-card" role="presentation">
+          <div class="et-login-illus-glass" aria-hidden="true"></div>
+          <div class="et-login-illus" aria-hidden="true">
+            <svg viewBox="0 0 520 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gLeafReg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#10B981" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#3B82F6" stop-opacity="0.85"/>
+                </linearGradient>
+                <linearGradient id="gSkyReg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#60A5FA" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#10B981" stop-opacity="0.18"/>
+                </linearGradient>
+                <filter id="softGlowReg" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <path d="M72 310 C110 215, 185 155, 265 168 C340 180, 402 250, 410 318 C418 385, 360 410, 282 406 C208 402, 50 392, 72 310 Z" fill="url(#gSkyReg)"/>
+
+              <g filter="url(#softGlowReg)">
+                <path d="M270 85 C190 95, 135 165, 135 235 C135 285, 172 320, 225 320 C290 320, 355 280, 385 220 C414 165, 370 78, 270 85 Z" fill="url(#gLeafReg)" opacity="0.95"/>
+                <path d="M164 246 C224 236, 284 206, 345 155" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+                <path d="M184 274 C250 262, 305 242, 360 198" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <path d="M250 325 C240 350, 230 370, 225 405 C235 415, 255 418, 275 412 C275 385, 270 360, 265 335 Z" fill="#0B1220" fill-opacity="0.35"/>
+
+              <g opacity="0.9">
+                <circle cx="110" cy="150" r="6" fill="#10B981"/>
+                <circle cx="410" cy="145" r="5" fill="#3B82F6"/>
+                <circle cx="395" cy="255" r="7" fill="#60A5FA"/>
+                <circle cx="135" cy="260" r="4" fill="#2563EB"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="et-login-left-content">
+            <div class="et-login-welcome">Join EcoTrack</div>
+            <p class="et-login-sub">Premium tracking for your eco-impact — cleaner insights, smarter choices.</p>
+
+            <ul class="et-login-features" aria-label="Premium features">
+              <li>
+                <span class="et-login-feature-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>Actionable insights</span>
+              </li>
+              <li>
+                <span class="et-login-feature-ico et-login-feature-ico-blue" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C8.13 2 5 5.13 5 9C5 17 12 22 12 22C12 22 19 17 19 9C19 5.13 15.87 2 12 2Z" stroke="#3B82F6" stroke-width="2"/>
+                    <path d="M9.5 10C10.2 8.9 11.3 8.3 12.6 8.4" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Premium experience</span>
+              </li>
+              <li>
+                <span class="et-login-feature-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 19L20 19" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6 16L6 8C6 6.343 7.343 5 9 5H15C16.657 5 18 6.343 18 8V16" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M10 10H14" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Secure sign-up</span>
+              </li>
+            </ul>
+
+            <div class="et-login-left-badges" aria-label="Highlights">
+              <div class="et-login-badge">
+                <span class="et-login-badge-dot" aria-hidden="true"></span>
+                <span>Emerald + Blue</span>
+              </div>
+              <div class="et-login-badge et-login-badge-blue">
+                <span class="et-login-badge-dot et-login-badge-dot-blue" aria-hidden="true"></span>
+                <span>Glass UI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Glass Register Card -->
+      <div class="et-login-right">
+        <div class="et-login-card">
+          <div class="et-login-card-inner">
+            <div class="et-login-logo" aria-hidden="true">
+              <span class="et-login-logo-mark">Eco</span>
+              <span class="et-login-logo-track">Track</span>
+            </div>
+
+            <h1 class="et-login-title" style="margin-top: 16px;">Create Account</h1>
+            <p class="et-login-card-sub">Register to start building smarter eco habits.</p>
+
+            <form method="post" novalidate>
+              {% csrf_token %}
+
+              {% if form.non_field_errors %}
+                <div class="et-login-alert" role="alert">
+                  {{ form.non_field_errors }}</div>
+              {% endif %}
+
+              <!-- Username -->
+              <div class="et-login-field">
+                <div class="et-login-label">Username</div>
+                <div class="et-login-input-wrap">
+                  <span class="et-login-input-ico" aria-hidden="true">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="#2563EB" stroke-width="2"/>
+                      <path d="M20 20C20 16.6863 16.4183 14 12 14C7.58172 14 4 16.6863 4 20" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <input class="et-login-input" type="text" name="username" value="{{ form.data.username|default:'' }}" required autocomplete="username" />
+                </div>
+                {% if form.username.errors %}
+                  <div class="et-login-error">{{ form.username.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <!-- Email -->
+              <div class="et-login-field">
+                <div class="et-login-label">Email Address</div>
+                <div class="et-login-input-wrap">
+                  <span class="et-login-input-ico" aria-hidden="true">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 6H20V18H4V6Z" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M4 7L12 13L20 7" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <input class="et-login-input" type="email" name="email" value="{{ form.data.email|default:'' }}" required autocomplete="email" inputmode="email" />
+                </div>
+                {% if form.email.errors %}
+                  <div class="et-login-error">{{ form.email.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <!-- Password -->
+              <div class="et-login-field et-password-block">
+                <div class="et-login-label">Password</div>
+                <div class="et-login-input-wrap">
+                  <span class="et-login-input-ico" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 11V7C7 4.79086 8.79086 3 11 3H13C15.2091 3 17 4.79086 17 7V11" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M7 11H17V21H7V11Z" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M12 15V17" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+
+                  <input id="etRegPassword" class="et-login-input" type="password" name="password" required autocomplete="new-password" placeholder="Password" />
+
+                  <button type="button" class="et-login-toggle" data-toggle-password="etRegPassword" aria-label="Show password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M2 12S5.5 5 12 5C18.5 5 22 12 22 12S18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="#2563EB" stroke-width="2"/>
+                      <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#10B981" stroke-width="2"/>
+                    </svg>
+                    <span class="et-login-toggle-text">Show</span>
+                  </button>
+                </div>
+
+                <!-- Strength indicator directly below Password field only -->
+                <div class="et-register-strength" id="etStrengthWrap" aria-live="polite">
+                  <div class="et-register-strength-top">
+                    <span class="et-register-strength-label">Password Strength:</span>
+                    <div class="et-register-strength-options" aria-label="Password strength options">
+                      <div id="etStrengthOptWeak" class="et-register-strength-opt" data-strength-opt="weak" aria-hidden="true">○ Weak</div>
+                      <div id="etStrengthOptMedium" class="et-register-strength-opt" data-strength-opt="medium" aria-hidden="true">○ Medium</div>
+                      <div id="etStrengthOptStrong" class="et-register-strength-opt" data-strength-opt="strong" aria-hidden="true">○ Strong</div>
+                    </div>
+                  </div>
+
+                  <div class="et-register-strength-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="etStrengthBar" class="et-register-strength-fill" style="width:0%;"></span>
+                  </div>
+
+                  <div class="et-register-strength-reqs" id="etStrengthReqs" aria-label="Password requirements">
+                    <div class="et-register-req" data-req="len"><span class="et-register-req-mark" id="etReqLen">✓</span> At least 8 characters</div>
+                    <div class="et-register-req" data-req="upper"><span class="et-register-req-mark" id="etReqUpper">✓</span> One uppercase letter</div>
+                    <div class="et-register-req" data-req="lower"><span class="et-register-req-mark" id="etReqLower">✓</span> One lowercase letter</div>
+                    <div class="et-register-req" data-req="digit"><span class="et-register-req-mark" id="etReqDigit">✓</span> One number</div>
+                    <div class="et-register-req" data-req="special"><span class="et-register-req-mark" id="etReqSpecial">✓</span> One special character</div>
+                  </div>
+                </div>
+
+
+                {% if form.password.errors %}
+                  <div class="et-login-error">{{ form.password.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="et-login-field et-confirm-block">
+                <div class="et-login-label">Confirm Password</div>
+                <div class="et-login-input-wrap">
+                  <span class="et-login-input-ico" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="#2563EB" stroke-width="2"/>
+                      <path d="M7 21H17" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M9 17H15" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M10 13H14" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+
+                  <input id="etRegConfirmPassword" class="et-login-input" type="password" name="confirm_password" required autocomplete="new-password" placeholder="Confirm Password" />
+
+                  <button type="button" class="et-login-toggle" data-toggle-password="etRegConfirmPassword" aria-label="Show confirm password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M2 12S5.5 5 12 5C18.5 5 22 12 22 12S18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="#2563EB" stroke-width="2"/>
+                      <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#10B981" stroke-width="2"/>
+                    </svg>
+                    <span class="et-login-toggle-text">Show</span>
+                  </button>
+                </div>
+
+                <!-- Match indicator (frontend only) -->
+                <div class="et-register-match" aria-live="polite">
+                  <span class="et-register-match-ico" id="etMatchIcon" aria-hidden="true"></span>
+                  <span class="et-register-match-text" id="etMatchText">—</span>
+                </div>
+
+                {% if form.confirm_password.errors %}
+                  <div class="et-login-error" style="margin-top: -4px;">{{ form.confirm_password.errors|striptags }}</div>
+                {% endif %}
+              </div>
+
+
+              <!-- Terms & Conditions checkbox (UI + name preservation left to backend; frontend only) -->
+              <div class="et-login-row et-register-terms">
+                <label class="et-login-remember">
+                  <input type="checkbox" id="etTermsCheck" name="terms" />
+                  <span>I agree to the Terms & Conditions</span>
+                </label>
+              </div>
+
+              {% if form.confirm_password.errors %}
+                <div class="et-login-error" style="margin-top: -4px;">{{ form.confirm_password.errors|striptags }}</div>
+              {% endif %}
+
+              <button id="etRegisterBtn" class="et-login-btn et-btn-primary" type="submit">
+                <span class="et-login-btn-text">Premium Register</span>
+                <span class="et-login-btn-spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="et-login-register et-login-register-row" aria-label="Account login link">
+                <span class="et-login-register-text">Already have an account?</span>
+                <a class="et-login-register-link" href="{% url 'accounts_login' %}">Login</a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <div class="et-login-powered" style="margin-top: 18px;">
+          <span class="et-login-powered-dot" aria-hidden="true"></span>
+          <span>Premium by EcoTrack • Emerald + Royal Blue</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      // Loading effect
+      const btn = document.getElementById('etRegisterBtn');
+      const spinner = btn ? btn.querySelector('.et-login-btn-spinner') : null;
+      const text = btn ? btn.querySelector('.et-login-btn-text') : null;
+
+      function setLoading(isLoading){
+        if(!btn) return;
+        if(isLoading){
+          if(btn.disabled) return;
+          btn.disabled = true;
+          if(spinner) spinner.classList.add('is-on');
+          if(text) text.textContent = 'Creating account...';
+        } else {
+          btn.disabled = false;
+          if(spinner) spinner.classList.remove('is-on');
+          if(text && btn.dataset.originalText){
+            text.textContent = btn.dataset.originalText;
+          } else if(text){
+            // Fallback to default label if dataset isn't present.
+            text.textContent = 'Premium Register';
+          }
+        }
+      }
+
+      if(btn){
+        // Capture original text once per page render.
+        if(!btn.dataset.originalText && text){
+          btn.dataset.originalText = text.textContent;
+        }
+
+        // Only show loading when the form actually submits.
+        const form = btn.closest('form');
+        if(form){
+          form.addEventListener('submit', function(){
+            setLoading(true);
+          });
+        }
+
+        // Restore on BFCache/back-forward or any page re-show.
+        window.addEventListener('pageshow', function(event){
+          // If the page was persisted in the bfcache, the UI state may be stale.
+          // Restore the button unconditionally on pageshow to avoid stuck loading.
+          setLoading(false);
+        });
+
+        // Also restore immediately on initial render (in case the HTML arrived with stale UI).
+        setLoading(false);
+      }
+
+
+      // Show/hide password
+      document.querySelectorAll('[data-toggle-password]').forEach(function(t){
+        t.addEventListener('click', function(){
+          const id = t.getAttribute('data-toggle-password');
+          const input = document.getElementById(id);
+          if(!input) return;
+
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+
+          const label = t.querySelector('.et-login-toggle-text');
+          if(label) label.textContent = isPassword ? 'Hide' : 'Show';
+          t.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      });
+
+      // Password strength (frontend only)
+      const pw = document.getElementById('etRegPassword');
+      const bar = document.getElementById('etStrengthBar');
+      // Keep textEl for backward compatibility if present (current template uses bullets)
+      const textEl = document.getElementById('etStrengthText');
+      const strengthWrap = document.getElementById('etStrengthWrap');
+
+
+      // Password match UI (frontend only)
+      const confirm = document.getElementById('etRegConfirmPassword');
+      const matchIcon = document.getElementById('etMatchIcon');
+      const matchText = document.getElementById('etMatchText');
+
+      function renderMatch(){
+        const p1 = pw ? pw.value : '';
+        const p2 = confirm ? confirm.value : '';
+
+        if(!p1 && !p2){
+          if(matchIcon) matchIcon.textContent = '';
+          if(matchText) matchText.textContent = '—';
+          if(matchText) matchText.classList.remove('is-ok','is-bad');
+          return;
+        }
+
+        if(p1 && p2 && p1 === p2){
+          if(matchIcon) matchIcon.textContent = '✓';
+          if(matchText){
+            matchText.textContent = 'Passwords match';
+            matchText.classList.remove('is-bad');
+            matchText.classList.add('is-ok');
+          }
+          return;
+        }
+
+        if(p1 && p2 && p1 !== p2){
+          if(matchIcon) matchIcon.textContent = '✕';
+          if(matchText){
+            matchText.textContent = 'Passwords do not match';
+            matchText.classList.remove('is-ok');
+            matchText.classList.add('is-bad');
+          }
+          return;
+        }
+
+        // partial entry
+        if(matchIcon) matchIcon.textContent = '';
+        if(matchText){
+          matchText.textContent = 'Confirm password to match';
+          matchText.classList.remove('is-ok','is-bad');
+        }
+      }
+
+
+      function scorePassword(v){
+        if(!v) return 0;
+        let score = 0;
+        const length = v.length;
+        if(length >= 8) score += 25;
+        if(length >= 12) score += 20;
+        if(/[A-Z]/.test(v)) score += 15;
+        if(/[a-z]/.test(v)) score += 10;
+        if(/[0-9]/.test(v)) score += 15;
+        if(/[^A-Za-z0-9]/.test(v)) score += 15;
+        return Math.min(100, score);
+      }
+
+      // Requirements + Strength category (frontend only)
+      const reqEls = {
+        len: document.getElementById('etReqLen'),
+        upper: document.getElementById('etReqUpper'),
+        lower: document.getElementById('etReqLower'),
+        digit: document.getElementById('etReqDigit'),
+        special: document.getElementById('etReqSpecial'),
+      };
+
+      const optEls = {
+        weak: document.getElementById('etStrengthOptWeak'),
+        medium: document.getElementById('etStrengthOptMedium'),
+        strong: document.getElementById('etStrengthOptStrong'),
+      };
+
+      function renderStrength(v){
+        const s = scorePassword(v);
+        if(bar) bar.style.width = s + '%';
+
+        // Checks
+        const checks = {
+          len: v.length >= 8,
+          upper: /[A-Z]/.test(v),
+          lower: /[a-z]/.test(v),
+          digit: /[0-9]/.test(v),
+          special: /[^A-Za-z0-9]/.test(v),
+        };
+
+        // Update requirement marks
+        Object.keys(reqEls).forEach(function(k){
+          const el = reqEls[k];
+          if(!el) return;
+          el.textContent = checks[k] ? '✓' : '○';
+          el.classList.toggle('is-on', Boolean(checks[k]));
+          el.parentElement && el.parentElement.classList.toggle('is-on', Boolean(checks[k]));
+        });
+
+        // Determine strength category based on satisfied requirements
+        const satisfied = Object.values(checks).filter(Boolean).length;
+        // 0-2 => weak, 3-4 => medium, 5 => strong
+        let category = 'weak';
+        if(satisfied >= 5) category = 'strong';
+        else if(satisfied >= 3) category = 'medium';
+
+        // Update bullet options
+        Object.keys(optEls).forEach(function(k){
+          const el = optEls[k];
+          if(!el) return;
+          const isActive = (k === category);
+          el.classList.toggle('is-active', isActive);
+          el.setAttribute('aria-current', isActive ? 'true' : 'false');
+          // show hollow/filled indicator via text content
+          if(el){
+            el.textContent = isActive ? '● ' + (k.charAt(0).toUpperCase() + k.slice(1)) : '○ ' + (k.charAt(0).toUpperCase() + k.slice(1));
+          }
+          if(el && isActive){
+            // Ensure there are no stray extra states
+          }
+        });
+
+        if(bar && bar.parentElement){
+          const pb = bar.parentElement;
+          pb.setAttribute('aria-valuenow', String(s));
+        }
+
+        if(strengthWrap){
+          strengthWrap.classList.toggle('is-active', Boolean(v));
+        }
+      }
+
+
+      if(pw){
+        pw.addEventListener('input', function(){
+          renderStrength(pw.value);
+          renderMatch();
+        });
+        renderStrength(pw.value);
+      }
+
+      if(confirm){
+        confirm.addEventListener('input', function(){ renderMatch(); });
+      }
+
+      renderMatch();
+
+      // Animations on load
+      try{
+        const left = document.querySelector('.et-login-left');
+        const right = document.querySelector('.et-login-right');
+        if(left) left.classList.add('is-in');
+        if(right) right.classList.add('is-in');
+      }catch(e){}
+
+    })();
+  </script>
+</div>
+{% endblock %}
+

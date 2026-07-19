@@ -1,0 +1,200 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}EcoTrack{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Premium brand font (no Bootstrap default) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body class="bg-light et-app">
+
+<!-- Animated background layers -->
+<div class="eco-bg" aria-hidden="true"></div>
+
+<nav class="navbar navbar-expand-lg eco-navbar sticky-top et-navbar" aria-label="Main Navigation">
+    <div class="container">
+        <a class="navbar-brand fw-bold et-navbar-brand" href="/" aria-label="EcoTrack Home">
+            <span class="eco-logo" aria-hidden="true">
+                <!-- Premium eco mark (leaf + globe) -->
+                <svg class="et-logo-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EcoTrack logo">
+                  <defs>
+                    <linearGradient id="etLogoGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#10B981" offset="0"/>
+                      <stop offset="0.55" stop-color="#2563EB"/>
+                      <stop offset="1" stop-color="#3B82F6"/>
+                    </linearGradient>
+                    <linearGradient id="etLeafGrad" x1="22" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#10B981" offset="0"/>
+                      <stop offset="1" stop-color="#3B82F6"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="32" r="26" fill="rgba(15,23,42,0.0)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+                  <path d="M32 8c13.255 0 24 10.745 24 24S45.255 56 32 56 8 45.255 8 32 18.745 8 32 8Z" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+                  <path d="M12.5 32h39" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+                  <path d="M32 8c7.5 7.5 7.5 40.5 0 48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+                  <path d="M32 8c-7.5-7.5-7.5 40.5 0 48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+                  <path d="M37.5 20.5c-9.2.8-15.2 7.2-15 14.7.1 5.1 2.9 9.1 8.3 10.2 8.6 1.7 14.7-3.8 16-12.1.9-6.1-2.5-12.4-9.3-12.8Z" fill="url(#etLeafGrad)"/>
+                  <path d="M25.2 37.6c4.6-1.2 10.8-5.9 14.1-12.1" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="et-navbar-logo-text">
+                <span class="et-logo-eco">Eco</span>
+                <span class="et-logo-track">Track</span>
+            </span>
+            <span class="et-navbar-tagline">Smart Carbon Footprint Tracker</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/activities/add/"><i class="bi bi-calculator me-2"></i>Calculator</a></li>
+                <li class="nav-item"><a class="nav-link" href="/activities/log/"><i class="bi bi-list-check me-2"></i>Activity Log</a></li>
+                <li class="nav-item"><a class="nav-link" href="/advisor/"><i class="bi bi-lightbulb me-2"></i>Advisor</a></li>
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="/accounts/logout/"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                    <li class="nav-item"><span class="nav-link eco-user"><i class="bi bi-person-circle me-2"></i>{{ user.username }}</span></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="/accounts/login/"><i class="bi bi-box-arrow-in-right me-2"></i>Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/accounts/register/"><i class="bi bi-person-plus me-2"></i>Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4 pt-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success eco-alert alert-dismissible fade show" role="alert">
+                <i class="bi bi-check2-circle me-2"></i>
+                {{ message }}
+                <button class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer class="eco-footer" role="contentinfo">
+    <div class="container py-5">
+        <div class="eco-footer-top">
+            <div class="eco-footer-col eco-footer-brand">
+                <a class="eco-footer-brand-link" href="/" aria-label="EcoTrack">
+                    <span class="eco-footer-logo" aria-hidden="true">
+                        <svg class="eco-footer-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EcoTrack logo">
+                          <defs>
+                            <linearGradient id="ecoFooterGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#10B981" offset="0"/>
+                              <stop offset="0.55" stop-color="#2563EB"/>
+                              <stop offset="1" stop-color="#3B82F6"/>
+                            </linearGradient>
+                          </defs>
+                          <circle cx="32" cy="32" r="26" fill="rgba(15,23,42,0.0)" stroke="rgba(255,255,255,0.20)" stroke-width="2"/>
+                          <path d="M32 8c13.255 0 24 10.745 24 24S45.255 56 32 56 8 45.255 8 32 18.745 8 32 8Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                          <path d="M12.5 32h39" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                          <path d="M32 8c7.5 7.5 7.5 40.5 0 48" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                          <path d="M32 8c-7.5-7.5-7.5 40.5 0 48" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+                          <path d="M37.5 20.5c-7.5.5-14 6-15 14.5-.55 5.2 2.2 9.2 7.4 10.3 8.5 1.8 15-3.6 16-12 .8-6.1-2.5-12.3-8.4-12.8Z" fill="url(#ecoFooterGrad)"/>
+                        </svg>
+                    </span>
+                    <span class="eco-footer-title">
+                        <span class="eco-footer-title-eco">Eco</span>
+                        <span class="eco-footer-title-track">Track</span>
+                    </span>
+                </a>
+                <div class="eco-footer-sub">Smart Carbon Footprint Tracker</div>
+            </div>
+
+            <div class="eco-footer-col">
+                <div class="eco-footer-h">Quick Links</div>
+                <ul class="eco-footer-links">
+                    <li><a href="/" class="eco-footer-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                    <li><a href="/activities/add/" class="eco-footer-link"><i class="bi bi-calculator me-2"></i>Calculator</a></li>
+                    <li><a href="/activities/log/" class="eco-footer-link"><i class="bi bi-list-check me-2"></i>Activity Log</a></li>
+                    <li><a href="/advisor/" class="eco-footer-link"><i class="bi bi-lightbulb me-2"></i>Advisor</a></li>
+                </ul>
+            </div>
+
+            <div class="eco-footer-col">
+                <div class="eco-footer-h">Contact</div>
+                <ul class="eco-footer-contact">
+                    <li><i class="bi bi-envelope me-2"></i>Email placeholder</li>
+                    <li><i class="bi bi-telephone me-2"></i>Phone placeholder</li>
+                    <li><i class="bi bi-geo-alt me-2"></i>Location placeholder</li>
+                </ul>
+            </div>
+
+            <div class="eco-footer-col">
+                <div class="eco-footer-h">Social</div>
+                <div class="eco-footer-socials">
+                    <a class="eco-social" href="#" aria-label="GitHub"><i class="bi bi-github"></i><span class="visually-hidden">GitHub</span></a>
+                    <a class="eco-social" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i><span class="visually-hidden">LinkedIn</span></a>
+                    <a class="eco-social" href="#" aria-label="Email"><i class="bi bi-envelope-at"></i><span class="visually-hidden">Email</span></a>
+                    <a class="eco-social" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i><span class="visually-hidden">Instagram</span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="eco-footer-bottom">
+            <div class="eco-footer-copy">© 2026 EcoTrack</div>
+            <div class="eco-footer-dev">Developed by Krishna Baviskar</div>
+            <div class="eco-footer-built">Built with Django + Bootstrap</div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- Toasts placeholder -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="ecoToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <i class="bi bi-bell me-2 text-success"></i>
+            <strong class="me-auto">EcoTrack</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="ecoToastBody">Saved</div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Lightweight toast helper (frontend only)
+  window.ecoToast = function(message, type){
+    const el = document.getElementById('ecoToast');
+    const body = document.getElementById('ecoToastBody');
+    if(!el || !body) return;
+    body.textContent = message || 'Done';
+    el.classList.remove('text-bg-success','text-bg-danger','text-bg-warning','text-bg-info');
+    if(type){ el.classList.add('text-bg-' + type); }
+    const t = bootstrap.Toast.getOrCreateInstance(el);
+    t.show();
+  };
+</script>
+
+</body>
+
+</html>
